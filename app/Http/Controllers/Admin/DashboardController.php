@@ -20,8 +20,8 @@ class DashboardController extends Controller
         $totalStudents = User::where('category', 'student')->count();
 
         $totalProperties = Property::count();
-        $verifiedProperties = Property::where('is_verified', true)->count();
-        $unverifiedProperties = Property::where('is_verified', false)->count();
+        $verifiedProperties = Property::whereRaw('is_verified = true')->count();
+        $unverifiedProperties = Property::whereRaw('is_verified = false')->count();
 
         $totalBookings = Booking::count();
         $pendingBookings = Booking::where('status', 'pending')->count();

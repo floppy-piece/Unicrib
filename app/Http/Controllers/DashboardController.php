@@ -44,7 +44,7 @@ class DashboardController extends Controller
         // Example: allow viewing all verified, available properties,
         // regardless of student's own verification, if that's what you want.
         $properties = Property::query()
-            ->where('is_verified', true)
+            ->whereRaw('is_verified = true')
             ->latest()
             ->paginate(9);
     
