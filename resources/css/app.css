@@ -51,7 +51,6 @@
 
 .card-3d-hover:hover {
     transform: translateY(-8px) rotateX(3deg) rotateY(-3deg) scale(1.02);
-    box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.3);
 }
 
 /* Alpine.js States */

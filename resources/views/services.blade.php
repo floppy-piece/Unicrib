@@ -11,13 +11,10 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6a6c6a]/80 border border-[#8da5c0] text-xs font-semibold text-[#cad8e5]">
-                        <span class="w-2 h-2 rounded-full bg-[#aabdd2]"></span>
-                        <span>UNICRIB SERVICES • End‑to‑end student housing</span>
-                    </div>
+                    
 
                     <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-tight text-white">
-                        A full stack of <span class="text-[#aabdd2] underline decoration-[#8da5c0]/50">student housing</span> services.
+                        A full stack of student housing services.
                     </h1>
 
                     <p class="text-[#cad8e5] text-base sm:text-lg max-w-2xl font-normal">

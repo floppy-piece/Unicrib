@@ -24,7 +24,7 @@
     <!-- Fonts & Tailwind CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   
     {{-- Prevent flash of light/dark mode --}}
@@ -38,8 +38,13 @@
     
 
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+        body, p, span, a, li, button, input, select, textarea, label {
+            font-family: 'Outfit', sans-serif !important;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, h4, h5, h6, .font-vintage {
+            font-family: 'Playfair Display', serif !important;
         }
     </style>
 </head>
@@ -84,8 +89,12 @@
     </main>
 
     {{-- FOOTER --}}
-    <footer class="bg-[#cad8e5] dark:bg-[#6a6c6a] border-t border-[#aabdd2] dark:border-[#2e2f2c] py-12 text-sm text-[#6a6c6a] dark:text-[#cad8e5] mt-auto transition-colors duration-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <footer class="bg-[#cad8e5] dark:bg-[#6a6c6a] border-t border-[#aabdd2] dark:border-[#2e2f2c] py-16 text-sm text-[#6a6c6a] dark:text-[#cad8e5] mt-auto transition-colors duration-200 relative overflow-hidden">
+        
+        {{-- Scroll Path & Destination House Animation as Footer Background --}}
+        <x-background-path-animation />
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
             <div class="text-center max-w-lg mx-auto space-y-2">
                 <div class="text-lg font-bold text-[#2e2f2c] dark:text-white">UniCrib</div>
                 <p class="text-xs text-[#6a6c6a] dark:text-[#aabdd2]">
@@ -125,7 +134,7 @@
             </div>
 
             <div class="border-t border-[#aabdd2] dark:border-[#2e2f2c] pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-[#6a6c6a] dark:text-[#aabdd2] gap-4">
-                <p>© {{ date('Y') }} UniCrib. All rights reserved.</p>
+                <p>© {{ date('Y') }} UniCrib. All rights reserved. <a href="https://florante.co.ke" target="blank"class="text-decoraton:none">Managed by <strong>FLORANTE TECH COMPANY</strong></a></p>
                 <div class="flex space-x-6">
                     <a href="/privacy-policy" class="hover:text-[#2e2f2c] dark:hover:text-white transition">Privacy policy</a>
                     <a href="/terms-of-service" class="hover:text-[#2e2f2c] dark:hover:text-white transition">Terms of service</a>

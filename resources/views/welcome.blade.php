@@ -13,13 +13,10 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6a6c6a]/80 border border-[#8da5c0]/60 text-xs font-bold text-[#cad8e5] shadow-lg backdrop-blur">
-                        <div class="w-2.5 h-2.5 rounded-full bg-[#aabdd2] animate-ping"></div>
-                        ELITE ACCOMMODATIONS • Built for University Life
-                    </div>
+                    
 
                     <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-white">
-                        Find your perfect <i>student </i>home.
+                        Find your perfect student home.
                     </h1>
 
                     <p class="text-[#cad8e5] text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
@@ -38,15 +35,15 @@
                     </div>
 
                     <div class="grid grid-cols-3 gap-6 pt-6 border-t border-[#6a6c6a]">
-                        <div class="card-3d-hover p-3 rounded-xl bg-[#6a6c6a]/40 border border-[#8da5c0]/30 backdrop-blur">
+                        <div>
                             <div class="text-xl sm:text-2xl font-black text-white">4.9 / 5</div>
                             <div class="text-xs text-[#cad8e5] mt-0.5 font-medium">Average student rating</div>
                         </div>
-                        <div class="card-3d-hover p-3 rounded-xl bg-[#6a6c6a]/40 border border-[#8da5c0]/30 backdrop-blur">
+                        <div>
                             <div class="text-xl sm:text-2xl font-black text-[#aabdd2]">{{ $totalProperties }}+</div>
                             <div class="text-xs text-[#cad8e5] mt-0.5 font-medium">Verified properties</div>
                         </div>
-                        <div class="card-3d-hover p-3 rounded-xl bg-[#6a6c6a]/40 border border-[#8da5c0]/30 backdrop-blur">
+                        <div>
                             <div class="text-xl sm:text-2xl font-black text-white">24/7</div>
                             <div class="text-xs text-[#cad8e5] mt-0.5 font-medium">AI &amp; student support</div>
                         </div>
@@ -79,8 +76,7 @@
     <section class="py-24 bg-[#dae4ee] dark:bg-[#2e2f2c] border-b border-[#aabdd2] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <div class="inline-block text-xs font-extrabold tracking-widest text-[#2e2f2c] dark:text-[#aabdd2] uppercase bg-[#cad8e5] dark:bg-[#6a6c6a] px-4 py-1.5 rounded-full border border-[#aabdd2] dark:border-[#8da5c0] shadow-sm">Why UniCrib</div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">A simpler way to secure student housing</h2>
+                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">A simpler way to secure student housing</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">UniCrib removes the noise from the search process. You get relevant options, clear information, and support from enquiry to move‑in.</p>
             </div>
 
@@ -109,8 +105,7 @@
     <section class="py-24 bg-[#cad8e5]/40 dark:bg-[#2e2f2c] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <div class="inline-block text-xs font-extrabold tracking-widest text-[#2e2f2c] dark:text-[#aabdd2] uppercase bg-[#dae4ee] dark:bg-[#6a6c6a] px-4 py-1.5 rounded-full border border-[#aabdd2] dark:border-[#8da5c0] shadow-sm">Featured properties</div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">A closer look at our accommodations</h2>
+                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">A closer look at our accommodations</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">A taste of the verified student homes available near major universities.</p>
             </div>
             
@@ -166,19 +161,19 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="card-3d-hover p-6 rounded-3xl bg-[#6a6c6a]/40 border border-[#8da5c0]/30 backdrop-blur space-y-2">
+                <div >
                     <div class="text-3xl sm:text-4xl font-black text-[#aabdd2]">{{ number_format($totalStudents) }}+</div>
                     <div class="text-xs text-[#cad8e5] uppercase tracking-wider font-bold">Students served</div>
                 </div>
-                <div class="card-3d-hover p-6 rounded-3xl bg-[#6a6c6a]/40 border border-[#8da5c0]/30 backdrop-blur space-y-2">
+                <div >
                     <div class="text-3xl sm:text-4xl font-black text-[#aabdd2]">{{ number_format($totalProperties) }}+</div>
                     <div class="text-xs text-[#cad8e5] uppercase tracking-wider font-bold">Active properties</div>
                 </div>
-                <div class="card-3d-hover p-6 rounded-3xl bg-[#6a6c6a]/40 border border-[#8da5c0]/30 backdrop-blur space-y-2">
+                <div >
                     <div class="text-3xl sm:text-4xl font-black text-[#aabdd2]">1+</div>
                     <div class="text-xs text-[#cad8e5] uppercase tracking-wider font-bold">Universities covered</div>
                 </div>
-                <div class="card-3d-hover p-6 rounded-3xl bg-[#6a6c6a]/40 border border-[#8da5c0]/30 backdrop-blur space-y-2">
+                <div >
                     <div class="text-3xl sm:text-4xl font-black text-[#aabdd2]">98.9%</div>
                     <div class="text-xs text-[#cad8e5] uppercase tracking-wider font-bold">Satisfaction rating</div>
                 </div>
@@ -190,7 +185,6 @@
     <section class="py-24 bg-[#dae4ee] dark:bg-[#2e2f2c] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <div class="inline-block text-xs font-extrabold tracking-widest text-[#2e2f2c] dark:text-[#aabdd2] uppercase bg-[#cad8e5] dark:bg-[#6a6c6a] px-4 py-1.5 rounded-full border border-[#aabdd2] dark:border-[#8da5c0] shadow-sm">Student feedback</div>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">Students share their UniCrib experience</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">Real stories from students who secured housing quickly and confidently using UniCrib.</p>
             </div>

@@ -9,8 +9,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             
             <div class="text-center max-w-2xl mx-auto space-y-3">
-                <span class="text-xs font-bold tracking-widest text-[#aabdd2] uppercase bg-[#6a6c6a]/80 px-3 py-1 rounded-full border border-[#8da5c0]">Contact UniCrib</span>
-                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#cad8e5]">
+                 <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#cad8e5]">
                     Talk to the team behind UniCrib.
                 </h1>
                 <p class="text-[#cad8e5] text-sm sm:text-base">

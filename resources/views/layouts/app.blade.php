@@ -26,7 +26,7 @@
         <!-- Fonts & Tailwind CSS -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
         
         {{-- Prevent flash of light/dark mode --}}
         <script>
@@ -38,8 +38,13 @@
         </script>
 
         <style>
-            body {
-                font-family: 'Plus Jakarta Sans', sans-serif;
+            body, p, span, a, li, button, input, select, textarea, label {
+                font-family: 'Outfit', sans-serif !important;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+            h1, h2, h3, h4, h5, h6, .font-vintage {
+                font-family: 'Playfair Display', serif !important;
             }
         </style>
         @vite(['resources/css/app.css', 'resources/js/app.js'])

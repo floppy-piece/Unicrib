@@ -12,13 +12,10 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6a6c6a]/80 border border-[#8da5c0] text-xs font-semibold text-[#cad8e5]">
-                        <span class="w-2 h-2 rounded-full bg-[#aabdd2]"></span>
-                        <span>ABOUT UNICRIB • Built for serious student life</span>
-                    </div>
+                    
 
                     <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-tight text-white">
-                        The infrastructure behind <span class="text-[#aabdd2] underline decoration-[#8da5c0]/50">student housing</span> in Kenya.
+                        The infrastructure behind student housing in Kenya.
                     </h1>
 
                     <p class="text-[#cad8e5] text-base sm:text-lg max-w-2xl font-normal">
@@ -61,7 +58,6 @@
     <section class="py-20 bg-[#dae4ee] dark:bg-[#2e2f2c] border-b border-[#aabdd2] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <span class="text-xs font-bold tracking-widest text-[#2e2f2c] dark:text-[#aabdd2] uppercase bg-[#cad8e5] dark:bg-[#6a6c6a] px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#8da5c0]">Mission &amp; vision</span>
                 <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">Why UniCrib exists</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">
                     Students shouldn’t gamble with safety, time, or money just to find a place to sleep.
@@ -90,7 +86,6 @@
     <section class="py-20 bg-white dark:bg-[#2e2f2c] border-b border-[#cad8e5] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <span class="text-xs font-bold tracking-widest text-[#2e2f2c] dark:text-[#aabdd2] uppercase bg-[#dae4ee] dark:bg-[#6a6c6a] px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#8da5c0]">What we solve</span>
                 <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">A better experience for every side</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">
                     UniCrib sits at the centre of students, landlords, and universities aligning everyone around
@@ -129,8 +124,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="space-y-4">
-                    <span class="inline-block bg-[#cad8e5] dark:bg-[#6a6c6a] text-[#2e2f2c] dark:text-[#cad8e5] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#8da5c0]">Product DNA</span>
-                    <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">
+                   <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">
                         Student‑first, landlord‑serious, investor‑grade.
                     </h2>
                     <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-base">
