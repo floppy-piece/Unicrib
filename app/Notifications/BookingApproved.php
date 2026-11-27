@@ -2,11 +2,10 @@
 
 namespace App\Notifications;
 
+use App\Models\Booking;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use App\Models\Booking;
 
 class BookingApproved extends Notification
 {
@@ -19,6 +18,7 @@ class BookingApproved extends Notification
     {
         //
     }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -27,7 +27,8 @@ class BookingApproved extends Notification
     public function via(object $notifiable): array
     {
         return ['mail'];
-        return ['database']; 
+
+        return ['database'];
     }
 
     /**
@@ -49,14 +50,10 @@ class BookingApproved extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'type'        => 'booking_approved',
+            'type' => 'booking_approved',
             'property_id' => $this->booking->property_id,
-            'property'    => $this->booking->property->title,
-            'message'     => 'Your booking has been approved. You can go view and rent the room.',
+            'property' => $this->booking->property->title,
+            'message' => 'Your booking has been approved. You can go view and rent the room.',
         ];
     }
-
-    
-
-    
 }

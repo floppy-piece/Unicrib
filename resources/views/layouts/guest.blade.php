@@ -87,7 +87,7 @@
 
             <!-- Footer Link -->
             <div class="mt-6 pt-6 text-center text-xs text-[#6a6c6a] dark:text-[#cad8e5] border-t border-[#cad8e5] dark:border-[#6a6c6a]">
-                <strong><span>Feel free to come again.</span></strong>
+                <span>managed by <a class="decorantion-none" href="https://florante.co.ke" target="blank"><strong>FLORANTE TECH COMPANY</a></span></strong>
             </div>
 
         </div>

@@ -24,15 +24,15 @@ class WhatsAppImageInterpretationController extends Controller
                     $imageContentRes = Http::withToken($token)->get($downloadUrl);
                     if ($imageContentRes->successful()) {
                         $mimeType = $imageContentRes->header('Content-Type') ?: 'image/jpeg';
-                        $base64Image = 'data:' . $mimeType . ';base64,' . base64_encode($imageContentRes->body());
+                        $base64Image = 'data:'.$mimeType.';base64,'.base64_encode($imageContentRes->body());
                     }
                 }
             } catch (\Exception $e) {
-                Log::error('Failed to download WhatsApp media contents: ' . $e->getMessage());
+                Log::error('Failed to download WhatsApp media contents: '.$e->getMessage());
             }
         }
 
-        if (!$base64Image) {
+        if (! $base64Image) {
             $base64Image = $imageUrl ?: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267';
         }
 
@@ -47,41 +47,44 @@ class WhatsAppImageInterpretationController extends Controller
                 'messages' => [
                     [
                         'role' => 'system',
-                        'content' => 'You are Unicrib AI Vision Assistant in Kenya. Analyze the provided house/property image and extract detailed property insights: estimated monthly rent in KSh, estimated number of bedrooms, architectural type (hostel/apartment/bedsitter/single room), condition, and potential student housing suitability.'
+                        'content' => 'You are Unicrib AI Vision Assistant in Kenya. Analyze the provided house/property image and extract detailed property insights: estimated monthly rent in KSh, estimated number of bedrooms, architectural type (hostel/apartment/bedsitter/single room), condition, and potential student housing suitability.',
                     ],
                     [
                         'role' => 'user',
                         'content' => [
                             [
                                 'type' => 'text',
-                                'text' => $userPrompt ?: 'Please analyze this house photo and provide extra details.'
+                                'text' => $userPrompt ?: 'Please analyze this house photo and provide extra details.',
                             ],
                             [
                                 'type' => 'image_url',
                                 'image_url' => [
-                                    'url' => $base64Image
-                                ]
-                            ]
-                        ]
-                    ]
+                                    'url' => $base64Image,
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
                 'max_tokens' => 500,
-                'temperature' => 0.2
+                'temperature' => 0.2,
             ]);
 
             if ($response->failed()) {
                 Log::error('Gemini Vision API Error:', [
                     'status' => $response->status(),
-                    'body' => $response->body()
+                    'body' => $response->body(),
                 ]);
-                return "I received your house image, but encountered an error analyzing it right now. Status: " . $response->body();
+
+                return 'I received your house image, but encountered an error analyzing it right now. Status: '.$response->body();
             }
 
             $data = $response->json();
-            return $data['choices'][0]['message']['content'] ?? "Analysis complete! This looks like a suitable student property. Check Unicrib web app for more listings.";
+
+            return $data['choices'][0]['message']['content'] ?? 'Analysis complete! This looks like a suitable student property. Check Unicrib web app for more listings.';
         } catch (\Exception $e) {
-            Log::error('WhatsApp Image Interpretation Exception: ' . $e->getMessage());
-            return "Sorry, I couldn't process the image at the moment. Exception: " . $e->getMessage();
+            Log::error('WhatsApp Image Interpretation Exception: '.$e->getMessage());
+
+            return "Sorry, I couldn't process the image at the moment. Exception: ".$e->getMessage();
         }
     }
 }

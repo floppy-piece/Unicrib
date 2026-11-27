@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Http\Middleware;
 
 use Closure;
@@ -13,19 +12,19 @@ class CheckCategory
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next, ...$categories): Response
     {
         // Check if user is authenticated
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('login');
         }
 
         $user = Auth::user();
-        
+
         // Check if user has the required category
-        if (!in_array($user->category, $categories)) {
+        if (! in_array($user->category, $categories)) {
             // Redirect based on user's actual category
             if ($user->category === 'student') {
                 return redirect()->route('student.dashboard')
@@ -34,7 +33,7 @@ class CheckCategory
                 return redirect()->route('landlord.dashboard')
                     ->with('error', 'You do not have access to the student area.');
             }
-            
+
             // Fallback for invalid categories
             return redirect('/')
                 ->with('error', 'Invalid user category.');

@@ -24,9 +24,9 @@ class UserController extends Controller
 
         // Calculate category counts for the filter tabs
         $categoryCounts = [
-            'student'  => User::where('category', 'student')->count(),
+            'student' => User::where('category', 'student')->count(),
             'landlord' => User::where('category', 'landlord')->count(),
-            'admin'    => User::where('category', 'admin')->count(),
+            'admin' => User::where('category', 'admin')->count(),
         ];
 
         return view('admin.users.index', compact('users', 'category', 'categoryCounts'));
@@ -37,15 +37,16 @@ class UserController extends Controller
         $request->validate([
             'is_verified' => 'required|boolean',
         ]);
-    
+
         $user->is_verified = (bool) $request->is_verified;
-        
+
         $user->access_expires_at = now()->addHours(6);
         $user->save();
-    
+
         return back()->with('success', 'User verification updated.');
 
     }
+
     public function destroy(User $user)
     {
         // Optional: prevent admin from deleting themselves
@@ -59,5 +60,4 @@ class UserController extends Controller
 
         return back()->with('success', 'User deleted successfully.');
     }
-
 }

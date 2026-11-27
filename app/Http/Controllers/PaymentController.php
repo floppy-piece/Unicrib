@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use App\Models\Property;
+use App\Models\StorageBooking;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Unicodeveloper\Paystack\Facades\Paystack;
-use App\Models\Property;
-use App\Models\StorageBooking;
 use Illuminate\Support\Facades\DB;
+use Unicodeveloper\Paystack\Facades\Paystack;
 
 class PaymentController extends Controller
 {
@@ -29,32 +29,32 @@ class PaymentController extends Controller
     public function redirectToGateway(Request $request)
     {
         $user = Auth::user();
-        
+
         // Default amount: KES 500 for landlords, KES 50 for students unless specified
         $amountInKes = $request->input('amount', $user->category === 'landlord' ? 500 : 50);
         $amountInCents = $amountInKes * 100; // Paystack expects minor units (cents)
-        
+
         $reference = Paystack::genTranxRef();
 
         $payment = Payment::create([
-            'user_id'          => $user->id,
-            'reference'        => $reference,
-            'amount'           => $amountInCents,
-            'currency'         => 'KES',
-            'status'           => 'pending',
+            'user_id' => $user->id,
+            'reference' => $reference,
+            'amount' => $amountInCents,
+            'currency' => 'KES',
+            'status' => 'pending',
             'provider_payload' => $request->all(),
         ]);
 
         $data = [
-            'amount'       => $amountInCents,
-            'email'        => $user->email,
-            'reference'    => $reference,
+            'amount' => $amountInCents,
+            'email' => $user->email,
+            'reference' => $reference,
             'callback_url' => route('payment.callback'),
-            'currency'     => 'KES',
-            'metadata'     => [
+            'currency' => 'KES',
+            'metadata' => [
                 'payment_id' => $payment->id,
-                'user_id'    => $user->id,
-                'category'   => $user->category,
+                'user_id' => $user->id,
+                'category' => $user->category,
             ],
         ];
 
@@ -65,6 +65,7 @@ class PaymentController extends Controller
     public function handleStudentPayment(Request $request)
     {
         $request->merge(['amount' => 50]);
+
         return $this->redirectToGateway($request);
     }
 
@@ -72,6 +73,7 @@ class PaymentController extends Controller
     public function handleLandlordPayment(Request $request)
     {
         $request->merge(['amount' => 500]);
+
         return $this->redirectToGateway($request);
     }
 
@@ -84,15 +86,15 @@ class PaymentController extends Controller
         \Log::info('Paystack paymentDetails', $paymentDetails);
 
         if (
-            !isset($paymentDetails['status']) ||
+            ! isset($paymentDetails['status']) ||
             $paymentDetails['status'] !== true ||
-            !isset($paymentDetails['data']['status']) ||
+            ! isset($paymentDetails['data']['status']) ||
             $paymentDetails['data']['status'] !== 'success'
         ) {
-            if (!empty($paymentDetails['data']['reference'] ?? null)) {
+            if (! empty($paymentDetails['data']['reference'] ?? null)) {
                 Payment::where('reference', $paymentDetails['data']['reference'])
                     ->update([
-                        'status'           => 'failed',
+                        'status' => 'failed',
                         'provider_payload' => $paymentDetails,
                     ]);
             }
@@ -101,14 +103,14 @@ class PaymentController extends Controller
         }
 
         $reference = $paymentDetails['data']['reference'];
-        $amountInCents = $paymentDetails['data']['amount']; 
+        $amountInCents = $paymentDetails['data']['amount'];
         $amountInKes = $amountInCents / 100;
 
         $payment = Payment::where('reference', $reference)->firstOrFail();
 
         if ((int) $payment->amount !== (int) $amountInCents) {
             $payment->update([
-                'status'           => 'failed',
+                'status' => 'failed',
                 'provider_payload' => $paymentDetails,
             ]);
 
@@ -116,7 +118,7 @@ class PaymentController extends Controller
         }
 
         $payment->update([
-            'status'           => 'success',
+            'status' => 'success',
             'provider_payload' => $paymentDetails,
         ]);
 
@@ -126,25 +128,25 @@ class PaymentController extends Controller
         // ==========================================
         // 1. STORAGE HOUSING PAYMENT
         // ==========================================
-        if (!empty($metadata['storage_booking_id'])) {
+        if (! empty($metadata['storage_booking_id'])) {
             $storageBooking = StorageBooking::find($metadata['storage_booking_id']);
 
             if ($storageBooking) {
                 $newPaidAmount = $storageBooking->paid_amount + $amountInKes;
-                
+
                 $storageBooking->update([
-                    'status'      => 'active',
+                    'status' => 'active',
                     'paid_amount' => $newPaidAmount,
-                    'reference'   => $reference,
+                    'reference' => $reference,
                 ]);
             }
 
             return redirect()
                 ->route('store-housing')
-                ->with('status', 'Storage initial deposit of KSh ' . number_format($amountInKes) . ' received. Booking is active!');
+                ->with('status', 'Storage initial deposit of KSh '.number_format($amountInKes).' received. Booking is active!');
         }
 
-       // ==========================================
+        // ==========================================
         // 2. STUDENT 6-HOUR PROPERTY ACCESS FEE (KES 50)
         // ==========================================
         if ($user && $user->category === 'student' && $amountInKes >= 50 && empty($metadata['storage_booking_id'])) {
@@ -185,7 +187,7 @@ class PaymentController extends Controller
     public function showStorageForm(StorageBooking $storageBooking)
     {
         $monthlyPrice = 800;
-        $upfrontAmount = $monthlyPrice; 
+        $upfrontAmount = $monthlyPrice;
 
         return view('payments.storage', [
             'booking' => $storageBooking,
@@ -197,27 +199,27 @@ class PaymentController extends Controller
     {
         $user = Auth::user();
         $monthlyPrice = 800;
-        $upfrontAmountInCents = $monthlyPrice * 100; 
+        $upfrontAmountInCents = $monthlyPrice * 100;
         $reference = Paystack::genTranxRef();
 
         $payment = Payment::create([
-            'user_id'          => $user->id,
-            'reference'        => $reference,
-            'amount'           => $upfrontAmountInCents,
-            'currency'         => 'KES',
-            'status'           => 'pending',
+            'user_id' => $user->id,
+            'reference' => $reference,
+            'amount' => $upfrontAmountInCents,
+            'currency' => 'KES',
+            'status' => 'pending',
             'provider_payload' => ['storage_booking_id' => $storageBooking->id],
         ]);
 
         $data = [
-            'amount'       => $upfrontAmountInCents,
-            'email'        => $user->email,
-            'reference'    => $reference,
+            'amount' => $upfrontAmountInCents,
+            'email' => $user->email,
+            'reference' => $reference,
             'callback_url' => route('payment.callback'),
-            'currency'     => 'KES',
-            'metadata'     => [
-                'payment_id'         => $payment->id,
-                'user_id'            => $user->id,
+            'currency' => 'KES',
+            'metadata' => [
+                'payment_id' => $payment->id,
+                'user_id' => $user->id,
                 'storage_booking_id' => $storageBooking->id,
             ],
         ];

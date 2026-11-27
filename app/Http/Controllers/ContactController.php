@@ -18,15 +18,15 @@ class ContactController extends Controller
     {
         // 1) Validate input (server‑side) [web:305]
         $data = $request->validate([
-            'name'    => ['required', 'string', 'max:255'],
-            'email'   => ['required', 'email:rfc,dns', 'max:255'],
-            'role'    => ['nullable', 'string', 'max:50'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email:rfc,dns', 'max:255'],
+            'role' => ['nullable', 'string', 'max:50'],
             'subject' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string', 'max:5000'],
         ]);
 
         // 2) Add meta data (IP, user agent) for security/audit
-        $data['ip']         = $request->ip();
+        $data['ip'] = $request->ip();
         $data['user_agent'] = substr((string) $request->userAgent(), 0, 255);
 
         // 3) Store in DB

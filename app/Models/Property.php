@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-
 class Property extends Model
 {
     use HasFactory;
@@ -70,12 +69,22 @@ class Property extends Model
     public function getFullAddressAttribute(): string
     {
         $parts = [];
-        if ($this->building_name) $parts[] = $this->building_name;
-        if ($this->street) $parts[] = $this->street;
-        if ($this->address) $parts[] = $this->address;
-        if ($this->landmark) $parts[] = "Near {$this->landmark}";
-        if ($this->city) $parts[] = $this->city;
-        
+        if ($this->building_name) {
+            $parts[] = $this->building_name;
+        }
+        if ($this->street) {
+            $parts[] = $this->street;
+        }
+        if ($this->address) {
+            $parts[] = $this->address;
+        }
+        if ($this->landmark) {
+            $parts[] = "Near {$this->landmark}";
+        }
+        if ($this->city) {
+            $parts[] = $this->city;
+        }
+
         return implode(', ', $parts);
     }
 
@@ -89,22 +98,22 @@ class Property extends Model
             return [
                 'lat' => $this->map_lat,
                 'lng' => $this->map_lng,
-                'type' => 'manual'
+                'type' => 'manual',
             ];
         }
-        
+
         if ($this->latitude && $this->longitude) {
             return [
                 'lat' => $this->latitude,
                 'lng' => $this->longitude,
-                'type' => 'geocoded'
+                'type' => 'geocoded',
             ];
         }
-        
+
         return [
             'lat' => null,
             'lng' => null,
-            'type' => 'none'
+            'type' => 'none',
         ];
     }
 
@@ -117,10 +126,9 @@ class Property extends Model
     }
 
     public function bookings()
-{
-    return $this->hasMany(Booking::class);
-}
-
+    {
+        return $this->hasMany(Booking::class);
+    }
 
     /**
      * Scope for verified properties.
@@ -137,14 +145,16 @@ class Property extends Model
     {
         return $query->where('area', $area);
     }
-    //if verification is valid
+
+    // if verification is valid
     public function isVerificationValid(): bool
     {
-        if (!$this->is_verified || !$this->verification_expires_at) {
+        if (! $this->is_verified || ! $this->verification_expires_at) {
             return false;
         }
+
         return now()->lt($this->verification_expires_at);
-        //return (bool) $this->is_verified;
+        // return (bool) $this->is_verified;
     }
 
     /**
@@ -154,23 +164,23 @@ class Property extends Model
     {
         // Using Haversine formula for distance calculation
         $haversine = "(6371 * acos(cos(radians($lat)) * cos(radians(latitude)) * cos(radians(longitude) - radians($lng)) + sin(radians($lat)) * sin(radians(latitude))))";
-        
+
         return $query
             ->select('*')
             ->selectRaw("{$haversine} AS distance")
             ->whereRaw("{$haversine} < ?", [$radius])
             ->orderBy('distance');
     }
+
     public function isFull(): bool
     {
         // Sum approved bookings + any pre-counted booked_count
         $unavailable = (int) $this->bookings()
             ->where('status', 'approved')
             ->count() + (int) $this->booked_count;
-    
+
         $capacity = (int) ($this->capacity ?? 0);
-    
+
         return $capacity > 0 && $unavailable >= $capacity;
     }
-    
 }

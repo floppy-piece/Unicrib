@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\CheckCategory;
+use App\Http\Middleware\EnsureLandlordVerified;
+use App\Http\Middleware\EnsureStudentHasAccess;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,9 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->alias([
-            'category' => \App\Http\Middleware\CheckCategory::class,
-            'studentAccess'   => \App\Http\Middleware\EnsureStudentHasAccess::class,
-            'landlordVerified'=> \App\Http\Middleware\EnsureLandlordVerified::class,
+            'category' => CheckCategory::class,
+            'studentAccess' => EnsureStudentHasAccess::class,
+            'landlordVerified' => EnsureLandlordVerified::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

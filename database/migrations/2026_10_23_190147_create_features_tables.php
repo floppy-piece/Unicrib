@@ -6,9 +6,8 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-
     public $withinTransaction = false;
-    
+
     public function up(): void
     {
         Schema::create('payments', function (Blueprint $table) {
@@ -22,7 +21,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-       Schema::create('storage_bookings', function (Blueprint $table) {
+        Schema::create('storage_bookings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->date('start_date');

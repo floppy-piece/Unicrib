@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 class TelegramService
 {
     protected string $token;
+
     protected string $version;
 
     public function __construct()
@@ -27,9 +28,9 @@ class TelegramService
             'parse_mode' => 'HTML',
         ];
 
-        if (!empty($inlineKeyboard)) {
+        if (! empty($inlineKeyboard)) {
             $payload['reply_markup'] = [
-                'inline_keyboard' => $inlineKeyboard
+                'inline_keyboard' => $inlineKeyboard,
             ];
         }
 
@@ -76,6 +77,7 @@ class TelegramService
                 'status' => $response->status(),
                 'response' => $response->json(),
             ]);
+
             return false;
         }
 

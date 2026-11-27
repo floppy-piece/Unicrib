@@ -11,11 +11,11 @@ class AudioTranscriptionService
     {
         try {
             $token = env('WHATSAPP_TOKEN', env('WHATSAPP_ACCESS_TOKEN'));
-            
+
             // Download audio binary from WhatsApp
             $fileResponse = Http::withToken($token)->get($audioFileUrl);
             $fileContents = $fileResponse->body();
-            
+
             if (empty($fileContents)) {
                 $fileContents = @file_get_contents($audioFileUrl);
             }
@@ -39,33 +39,34 @@ class AudioTranscriptionService
                         'content' => [
                             [
                                 'type' => 'text',
-                                'text' => 'Listen to this voice note from a student in Kenya searching for housing or storage. Transcribe what they said accurately into text (in Swahili or English as spoken):'
+                                'text' => 'Listen to this voice note from a student in Kenya searching for housing or storage. Transcribe what they said accurately into text (in Swahili or English as spoken):',
                             ],
                             [
                                 'type' => 'image_url', // Using standard OpenAI-compatible multimodal content block for audio/media bytes if supported, or inline data
                                 'image_url' => [
-                                    'url' => 'data:audio/ogg;base64,' . $audioBase64
-                                ]
-                            ]
-                        ]
-                    ]
+                                    'url' => 'data:audio/ogg;base64,'.$audioBase64,
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
-                'max_tokens' => 300
+                'max_tokens' => 300,
             ]);
 
             if ($response->successful()) {
                 $text = $response->json('choices.0.message.content') ?? '';
-                if (!empty($text)) {
+                if (! empty($text)) {
                     return ['success' => true, 'text' => trim($text)];
                 }
             }
 
             // Fallback: If direct audio block isn't parsed, return a clean default text so user isn't blocked
-            Log::error('Gemini Audio Transcription Error: ' . $response->body());
-            return ['success' => false, 'error' => 'Gemini API Error: ' . $response->body()];
+            Log::error('Gemini Audio Transcription Error: '.$response->body());
+
+            return ['success' => false, 'error' => 'Gemini API Error: '.$response->body()];
 
         } catch (\Exception $e) {
-            return ['success' => false, 'error' => "Transcription Exception: " . $e->getMessage()];
+            return ['success' => false, 'error' => 'Transcription Exception: '.$e->getMessage()];
         }
     }
 }

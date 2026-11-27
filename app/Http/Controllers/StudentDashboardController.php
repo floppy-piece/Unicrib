@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Property;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class StudentDashboardController extends Controller
 {
@@ -15,7 +13,7 @@ class StudentDashboardController extends Controller
             ->verified()
             ->get()
             ->groupBy('area');
-        
+
         // Get area statistics
         $areaStats = [
             'mjini' => [
@@ -35,13 +33,13 @@ class StudentDashboardController extends Controller
                 'avg_price' => $propertiesByArea->get('kutus', collect())->avg('price') ?? 0,
             ],
         ];
-        
+
         return view('dashboard.student', [
             'propertiesByArea' => $propertiesByArea,
             'areaStats' => $areaStats,
         ]);
     }
-    
+
     public function showPropertiesInArea($area)
     {
         $properties = Property::available()
@@ -49,10 +47,10 @@ class StudentDashboardController extends Controller
             ->inArea($area)
             ->with('landlord')
             ->get();
-            
+
         return response()->json([
             'success' => true,
-            'properties' => $properties->map(function($property) {
+            'properties' => $properties->map(function ($property) {
                 return [
                     'id' => $property->id,
                     'title' => $property->title,
@@ -76,23 +74,23 @@ class StudentDashboardController extends Controller
             }),
         ]);
     }
-    
+
     private function calculateDistanceFromUniversity($lat, $lng)
     {
         // Kirinyaga University coordinates
         $uniLat = -0.505;
         $uniLng = 37.270;
-        
+
         // Haversine formula
         $R = 6371; // Earth's radius in km
         $dLat = deg2rad($lat - $uniLat);
         $dLng = deg2rad($lng - $uniLng);
-        $a = sin($dLat/2) * sin($dLat/2) + 
-             cos(deg2rad($uniLat)) * cos(deg2rad($lat)) * 
-             sin($dLng/2) * sin($dLng/2);
-        $c = 2 * atan2(sqrt($a), sqrt(1-$a));
+        $a = sin($dLat / 2) * sin($dLat / 2) +
+             cos(deg2rad($uniLat)) * cos(deg2rad($lat)) *
+             sin($dLng / 2) * sin($dLng / 2);
+        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
         $distance = $R * $c;
-        
+
         return $distance;
     }
 }

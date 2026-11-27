@@ -13,18 +13,22 @@ class Booking extends Model
         'status',
         'message',
         'payment_status',
-        'payment_reference', 
+        'payment_reference',
         'rejection_reason',
         'amount',
-        'paystack_subaccount_code'
+        'paystack_subaccount_code',
     ];
 
-    const STATUS_PENDING   = 'pending';
-    const STATUS_APPROVED  = 'approved';
-    const STATUS_REJECTED  = 'rejected';
+    const STATUS_PENDING = 'pending';
 
-    const PAYMENT_UNPAID   = 'unpaid';
-    const PAYMENT_PAID     = 'paid';
+    const STATUS_APPROVED = 'approved';
+
+    const STATUS_REJECTED = 'rejected';
+
+    const PAYMENT_UNPAID = 'unpaid';
+
+    const PAYMENT_PAID = 'paid';
+
     const PAYMENT_REFUNDED = 'refunded';
 
     public function student()

@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Transport;
-
+use Illuminate\Http\Request;
 
 class TransportAdminController extends Controller
 {
@@ -23,7 +22,7 @@ class TransportAdminController extends Controller
         $transports = $query->paginate(20);
 
         $statusCounts = [
-            'pending'   => Transport::where('status', 'pending')->count(),
+            'pending' => Transport::where('status', 'pending')->count(),
             'confirmed' => Transport::where('status', 'confirmed')->count(),
             'completed' => Transport::where('status', 'completed')->count(),
             'cancelled' => Transport::where('status', 'cancelled')->count(),

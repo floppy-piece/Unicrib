@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\Property;
+use App\Notifications\BookingRejected;
 use App\Services\PaystackRefundService;
 use Illuminate\Http\Request;
-use App\Models\Booking;
-use App\Models\Property;
-use App\Notifications\BookingApproved;
-use App\Notifications\BookingRejected;
 
 class RefundController extends Controller
 {
@@ -38,7 +37,7 @@ class RefundController extends Controller
             return back()->withErrors('Refund failed: '.$e->getMessage());
         }
 
-        if (!isset($refundResponse['status']) || $refundResponse['status'] !== true) {
+        if (! isset($refundResponse['status']) || $refundResponse['status'] !== true) {
             return back()->withErrors('Refund request not accepted by Paystack.');
         }
 
@@ -49,24 +48,23 @@ class RefundController extends Controller
                 ['last_refund' => $refundResponse]
             ),
         ]);
-       /* abort_unless($booking->landlord_id === auth()->id(), 403);
+        /* abort_unless($booking->landlord_id === auth()->id(), 403);
 
-        // only reduce count if you had previously approved this booking
-        if ($booking->status === 'approved') {
-            $property = $booking->property;
+         // only reduce count if you had previously approved this booking
+         if ($booking->status === 'approved') {
+             $property = $booking->property;
 
-        // $property->decrement('booked_count');
+         // $property->decrement('booked_count');
 
-            if (!$property->isFull()) {
-                $property->update(['is_available' => true]);
-            }
-        }
+             if (!$property->isFull()) {
+                 $property->update(['is_available' => true]);
+             }
+         }
 
-        $booking->update(['status' => 'rejected']);
+         $booking->update(['status' => 'rejected']);
 
-        $booking->student->notify(new BookingRejected($booking));*/
+         $booking->student->notify(new BookingRejected($booking));*/
 
         return back()->with('status', 'Booking Rejected, Refund initiated successfully.');
     }
 }
-

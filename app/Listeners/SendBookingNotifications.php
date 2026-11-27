@@ -3,8 +3,6 @@
 namespace App\Listeners;
 
 use App\Events\BookingRejected;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
 
 class SendBookingNotifications
 {
@@ -25,13 +23,12 @@ class SendBookingNotifications
 
         // Student gets refund confirmation
         $booking->student->notify(new BookingStatusChanged($booking));
-    
+
         // Landlord confirmation
         $booking->landlord->notify(new BookingStatusChanged($booking));
-    
+
         // Optional: admins
         User::where('role', 'admin')->get()
-            ->each(fn($admin) => $admin->notify(new BookingStatusChanged($booking)));
+            ->each(fn ($admin) => $admin->notify(new BookingStatusChanged($booking)));
     }
-
 }

@@ -12,6 +12,7 @@ class DriverAdminController extends Controller
     public function index()
     {
         $drivers = Driver::latest()->paginate(10);
+
         return view('admin.drivers.index', compact('drivers'));
     }
 

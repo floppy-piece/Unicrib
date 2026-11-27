@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Booking;
+use Illuminate\Http\Request;
 use Unicodeveloper\Paystack\Facades\Paystack;
 
 class PaystackWebhookController extends Controller
 {
-    
     public function handle(Request $request)
     {
         $event = Paystack::verifyWebhookEvent($request->getContent()); // auto-verifies signature
@@ -22,5 +21,4 @@ class PaystackWebhookController extends Controller
 
         return response('OK', 200);
     }
-
 }

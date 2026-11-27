@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Property;
 use App\Models\Booking;
-use App\Models\Payment;
-use App\Models\StorageBooking;
-use App\Models\Driver;
-use App\Models\Transport;
 use App\Models\ContactMessage;
+use App\Models\Driver;
+use App\Models\Payment;
+use App\Models\Property;
+use App\Models\StorageBooking;
+use App\Models\Transport;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -103,7 +103,7 @@ class TestSeeder extends Seeder
                     'phone' => $studentData['phone'],
                     'is_verified' => $studentData['is_verified'],
                     'email_verified_at' => now(),
-                    'paystack_subaccount_code' => 'ACCT_' . Str::random(8),
+                    'paystack_subaccount_code' => 'ACCT_'.Str::random(8),
                     'access_expires_at' => $studentData['is_verified'] ? now()->addYear() : null,
                 ]
             );
@@ -285,7 +285,7 @@ class TestSeeder extends Seeder
                     'message' => 'Hello, I am interested in renting this property for the upcoming semester.',
                     'amount' => (int) $prop->price,
                     'payment_status' => $index % 2 === 0 ? Booking::PAYMENT_PAID : Booking::PAYMENT_UNPAID,
-                    'payment_reference' => 'PAY-' . strtoupper(Str::random(10)),
+                    'payment_reference' => 'PAY-'.strtoupper(Str::random(10)),
                     'paystack_subaccount_code' => $prop->landlord->paystack_subaccount_code,
                     'check_in_date' => now()->addDays(5)->toDateString(),
                     'check_out_date' => now()->addMonths(6)->toDateString(),
@@ -296,7 +296,7 @@ class TestSeeder extends Seeder
         // 6. Payments
         foreach ($studentModels as $index => $student) {
             Payment::firstOrCreate(
-                ['reference' => 'REF-' . strtoupper(Str::random(12))],
+                ['reference' => 'REF-'.strtoupper(Str::random(12))],
                 [
                     'user_id' => $student->id,
                     'amount' => 150000,
@@ -310,7 +310,7 @@ class TestSeeder extends Seeder
         // 7. Storage Bookings
         foreach ($studentModels as $index => $student) {
             StorageBooking::firstOrCreate(
-                ['user_id' => $student->id, 'reference' => 'STR-' . strtoupper(Str::random(10))],
+                ['user_id' => $student->id, 'reference' => 'STR-'.strtoupper(Str::random(10))],
                 [
                     'start_date' => now()->addDays(1)->toDateString(),
                     'end_date' => now()->addMonths(3)->toDateString(),

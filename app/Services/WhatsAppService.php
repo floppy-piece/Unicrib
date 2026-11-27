@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Log;
 class WhatsAppService
 {
     protected string $token;
+
     protected string $phoneId;
+
     protected string $apiUrl;
 
     public function __construct()
@@ -26,6 +28,7 @@ class WhatsAppService
     {
         if (empty($this->token) || empty($this->phoneId)) {
             Log::info("WhatsApp simulated message to {$recipientPhone}: {$text}");
+
             return false;
         }
 
@@ -33,11 +36,12 @@ class WhatsAppService
             'messaging_product' => 'whatsapp',
             'to' => $recipientPhone,
             'type' => 'text',
-            'text' => ['body' => $text]
+            'text' => ['body' => $text],
         ]);
 
         if ($response->failed()) {
             Log::error('WhatsApp sendMessage failed:', ['response' => $response->body()]);
+
             return false;
         }
 
@@ -51,6 +55,7 @@ class WhatsAppService
     {
         if (empty($this->token) || empty($this->phoneId)) {
             Log::info("WhatsApp simulated image to {$recipientPhone}: {$imageUrl} - {$caption}");
+
             return false;
         }
 
@@ -60,14 +65,15 @@ class WhatsAppService
             'type' => 'image',
             'image' => [
                 'link' => $imageUrl,
-                'caption' => $caption
-            ]
+                'caption' => $caption,
+            ],
         ]);
 
         if ($response->failed()) {
             Log::error('WhatsApp sendImage failed:', ['response' => $response->body()]);
+
             // Fallback to text message if image link fails
-            return $this->sendMessage($recipientPhone, $caption . "\n\n(Image preview could not be loaded)");
+            return $this->sendMessage($recipientPhone, $caption."\n\n(Image preview could not be loaded)");
         }
 
         return true;
@@ -80,6 +86,7 @@ class WhatsAppService
     {
         if (empty($this->token) || empty($this->phoneId)) {
             Log::info("WhatsApp simulated CTA button to {$recipientPhone}: {$url}");
+
             return false;
         }
 
@@ -90,23 +97,23 @@ class WhatsAppService
             'interactive' => [
                 'type' => 'cta_url',
                 'body' => [
-                    'text' => $bodyText
+                    'text' => $bodyText,
                 ],
                 'action' => [
                     'name' => 'cta_url',
                     'parameters' => [
                         'display_text' => substr($buttonLabel, 0, 20), // Max 20 characters
-                        'url' => $url
-                    ]
-                ]
-            ]
+                        'url' => $url,
+                    ],
+                ],
+            ],
         ];
 
         // Optional header text if provided
-        if (!empty($headerText)) {
+        if (! empty($headerText)) {
             $payload['interactive']['header'] = [
                 'type' => 'text',
-                'text' => $headerText
+                'text' => $headerText,
             ];
         }
 
@@ -114,6 +121,7 @@ class WhatsAppService
 
         if ($response->failed()) {
             Log::error('WhatsApp sendCtaUrlButton failed:', ['response' => $response->body()]);
+
             // Fallback to plain text containing the link if interactive button payload fails
             return $this->sendMessage($recipientPhone, "{$bodyText}\n\n👉 {$url}");
         }

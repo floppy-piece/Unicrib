@@ -1,5 +1,7 @@
 <?php
+
 // app/Services/PaystackRefundService.php
+
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
@@ -7,11 +9,12 @@ use Illuminate\Support\Facades\Http;
 class PaystackRefundService
 {
     protected string $baseUrl;
+
     protected string $secretKey;
 
     public function __construct()
     {
-        $this->baseUrl   = rtrim(config('paystack.paymentUrl', 'https://api.paystack.co'), '/');
+        $this->baseUrl = rtrim(config('paystack.paymentUrl', 'https://api.paystack.co'), '/');
         $this->secretKey = config('paystack.secretKey');
     }
 
@@ -31,9 +34,9 @@ class PaystackRefundService
 
         $response = Http::withToken($this->secretKey)
             ->post($this->baseUrl.'/refund', $payload);
-           // [web:69][web:70]
+        // [web:69][web:70]
 
-        if (!$response->successful()) {
+        if (! $response->successful()) {
             throw new \RuntimeException('Paystack refund failed: '.$response->body());
         }
 

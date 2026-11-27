@@ -17,7 +17,7 @@ class DriverController extends Controller
         $driver = Auth::user();
 
         // Ensure user is authorized as a driver/transport provider
-        if (!$driver || !in_array($driver->category, ['driver', 'transport', 'admin'])) {
+        if (! $driver || ! in_array($driver->category, ['driver', 'transport', 'admin'])) {
             abort(403, 'Unauthorized access to Driver Console.');
         }
 
@@ -27,16 +27,16 @@ class DriverController extends Controller
         $stats = [
             'total_assigned' => Transport::where('driver_id', $driver->id)->count(),
             'pending_pickup' => Transport::where('driver_id', $driver->id)->whereIn('status', ['confirmed', 'assigned', 'in_transit'])->count(),
-            'completed'      => Transport::where('driver_id', $driver->id)->where('status', 'completed')->count(),
-            'unassigned'     => Transport::whereNull('driver_id')->where('status', 'pending')->count(),
+            'completed' => Transport::where('driver_id', $driver->id)->where('status', 'completed')->count(),
+            'unassigned' => Transport::whereNull('driver_id')->where('status', 'pending')->count(),
         ];
 
         // Query active trips
         $tripsQuery = Transport::with(['booking', 'property', 'student'])
-            ->when($filter === 'assigned', fn($q) => $q->where('driver_id', $driver->id)->whereIn('status', ['confirmed', 'assigned', 'in_transit']))
-            ->when($filter === 'available', fn($q) => $q->whereNull('driver_id')->where('status', 'pending'))
-            ->when($filter === 'completed', fn($q) => $q->where('driver_id', $driver->id)->where('status', 'completed'))
-            ->when($filter === 'all', fn($q) => $q->where(fn($sub) => $sub->where('driver_id', $driver->id)->orWhereNull('driver_id')))
+            ->when($filter === 'assigned', fn ($q) => $q->where('driver_id', $driver->id)->whereIn('status', ['confirmed', 'assigned', 'in_transit']))
+            ->when($filter === 'available', fn ($q) => $q->whereNull('driver_id')->where('status', 'pending'))
+            ->when($filter === 'completed', fn ($q) => $q->where('driver_id', $driver->id)->where('status', 'completed'))
+            ->when($filter === 'all', fn ($q) => $q->where(fn ($sub) => $sub->where('driver_id', $driver->id)->orWhereNull('driver_id')))
             ->orderBy('assigned_at', 'asc');
 
         $trips = $tripsQuery->paginate(10);
@@ -57,7 +57,7 @@ class DriverController extends Controller
 
         $transport->update([
             'driver_id' => $driver->id,
-            'status'    => 'confirmed',
+            'status' => 'confirmed',
         ]);
 
         return back()->with('success', "Trip #{$transport->id} claimed successfully!");
@@ -82,6 +82,6 @@ class DriverController extends Controller
             'status' => $validated['status'],
         ]);
 
-        return back()->with('success', "Status for Trip #{$transport->id} updated to " . ucfirst($validated['status']) . ".");
+        return back()->with('success', "Status for Trip #{$transport->id} updated to ".ucfirst($validated['status']).'.');
     }
 }

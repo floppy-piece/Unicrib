@@ -22,7 +22,7 @@ class Transport extends Model
     protected $casts = [
         'requested_date' => 'date',
         'requested_time' => 'datetime:H:i',
-        'assigned_at'    => 'datetime',
+        'assigned_at' => 'datetime',
     ];
 
     public function booking()
@@ -39,6 +39,7 @@ class Transport extends Model
     {
         return $this->belongsTo(User::class, 'student_id');
     }
+
     public function driver()
     {
         return $this->belongsTo(Driver::class);

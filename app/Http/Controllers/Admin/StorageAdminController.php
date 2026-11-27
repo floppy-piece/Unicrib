@@ -45,9 +45,9 @@ class StorageAdminController extends Controller
             'storageBookings' => $storageBookings,
             'status' => $status,
             'statusCounts' => $statusCounts,
-            'totalStorageBookings'=> $totalStorageBookings,
-            'storageStatusCounts'=> $storageStatusCounts,
-            'recentStorageBookings'=> $recentStorageBookings,
+            'totalStorageBookings' => $totalStorageBookings,
+            'storageStatusCounts' => $storageStatusCounts,
+            'recentStorageBookings' => $recentStorageBookings,
         ]);
     }
 

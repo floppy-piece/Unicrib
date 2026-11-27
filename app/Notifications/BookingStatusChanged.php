@@ -3,7 +3,6 @@
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -35,11 +34,11 @@ class BookingStatusChanged extends Notification
     public function toMail($notifiable)
     {
         $status = ucfirst($this->booking->status);
+
         return (new MailMessage)
             ->subject("Booking #{$this->booking->id} is {$status}")
             ->line("Your booking for {$this->booking->property->title} is now {$status}.")
-            ->when($this->booking->status === Booking::STATUS_REJECTED, fn() => 
-                (new MailMessage)->line("Reason: {$this->booking->rejection_reason}"))
+            ->when($this->booking->status === Booking::STATUS_REJECTED, fn () => (new MailMessage)->line("Reason: {$this->booking->rejection_reason}"))
             ->action('View Booking', route('bookings.show', $this->booking));
     }
 
@@ -51,12 +50,11 @@ class BookingStatusChanged extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            
+
             'booking_id' => $this->booking->id,
-            'status'     => $this->booking->status,
-            'message'    => "Booking #{$this->booking->id} is {$this->booking->status}",
-           
+            'status' => $this->booking->status,
+            'message' => "Booking #{$this->booking->id} is {$this->booking->status}",
+
         ];
     }
-
 }

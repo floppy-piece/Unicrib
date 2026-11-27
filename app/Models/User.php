@@ -49,6 +49,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'access_expires_at' => 'datetime',
         ];
     }
+
     public function scopeStudents($query)
     {
         return $query->where('category', 'student');
@@ -65,17 +66,17 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function bookingsAsStudent()
-{
-    return $this->hasMany(Booking::class, 'student_id');
-}
+    {
+        return $this->hasMany(Booking::class, 'student_id');
+    }
 
-public function bookingsAsLandlord()
-{
-    return $this->hasMany(Booking::class, 'landlord_id');
-}
+    public function bookingsAsLandlord()
+    {
+        return $this->hasMany(Booking::class, 'landlord_id');
+    }
 
     // Helpers
-    
+
     public function isstudent()
     {
         return $this->category === 'student';
@@ -96,12 +97,13 @@ public function bookingsAsLandlord()
         if ($this->category !== 'student') {
             return false;
         }
-        if (!$this->is_verified) {
+        if (! $this->is_verified) {
             return false;
         }
-        if (!$this->access_expires_at) {
+        if (! $this->access_expires_at) {
             return false;
         }
+
         return now()->lt($this->access_expires_at);
     }
 
@@ -110,10 +112,9 @@ public function bookingsAsLandlord()
         return $this->category === 'landlord' && $this->is_verified;
     }
 
-    //properties
+    // properties
     public function properties()
     {
         return $this->hasMany(Property::class, 'landlord_id');
     }
-
 }

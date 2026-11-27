@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Api\WhatsAppAgentController;
 use App\Models\Booking;
 use App\Models\Property;
 use App\Models\User;
@@ -61,25 +60,25 @@ class WhatsAppAgentControllerTest extends TestCase
                                         'type' => 'function',
                                         'function' => [
                                             'name' => 'search_housing',
-                                            'arguments' => json_encode(['location' => 'Kutus', 'max_price' => 6000, 'property_type' => 'hostel'])
-                                        ]
-                                    ]
-                                ]
-                            ]
-                        ]
-                    ]
+                                            'arguments' => json_encode(['location' => 'Kutus', 'max_price' => 6000, 'property_type' => 'hostel']),
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ])
                 ->push([
                     'choices' => [
                         [
                             'message' => [
                                 'role' => 'assistant',
-                                'content' => 'Found hostel in Kutus for KSh 5000/mo!'
-                            ]
-                        ]
-                    ]
+                                'content' => 'Found hostel in Kutus for KSh 5000/mo!',
+                            ],
+                        ],
+                    ],
                 ]),
-            'https://graph.facebook.com/v17.0/123456789/messages' => Http::response(['success' => true], 200)
+            'https://graph.facebook.com/v17.0/123456789/messages' => Http::response(['success' => true], 200),
         ]);
 
         $payload = [
@@ -92,15 +91,15 @@ class WhatsAppAgentControllerTest extends TestCase
                                     [
                                         'from' => '254711223344',
                                         'text' => [
-                                            'body' => 'Find me a hostel in Kutus under 6000'
-                                        ]
-                                    ]
-                                ]
-                            ]
-                        ]
-                    ]
-                ]
-            ]
+                                            'body' => 'Find me a hostel in Kutus under 6000',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ];
 
         $response = $this->postJson('/whatsapp/webhook', $payload);
@@ -127,7 +126,7 @@ class WhatsAppAgentControllerTest extends TestCase
         putenv('WHATSAPP_PHONE_NUMBER_ID=123456789');
 
         Http::fake([
-            'https://graph.facebook.com/v17.0/123456789/messages' => Http::response(['success' => true], 200)
+            'https://graph.facebook.com/v17.0/123456789/messages' => Http::response(['success' => true], 200),
         ]);
 
         $payload = [
@@ -142,15 +141,15 @@ class WhatsAppAgentControllerTest extends TestCase
                                         'type' => 'image',
                                         'image' => [
                                             'id' => 'img_123',
-                                            'caption' => 'What house is this?'
-                                        ]
-                                    ]
-                                ]
-                            ]
-                        ]
-                    ]
-                ]
-            ]
+                                            'caption' => 'What house is this?',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ];
 
         $response = $this->postJson('/whatsapp/webhook', $payload);
@@ -217,25 +216,25 @@ class WhatsAppAgentControllerTest extends TestCase
                                         'type' => 'function',
                                         'function' => [
                                             'name' => 'update_booking_status',
-                                            'arguments' => json_encode(['booking_id' => $booking->id, 'status' => 'approved'])
-                                        ]
-                                    ]
-                                ]
-                            ]
-                        ]
-                    ]
+                                            'arguments' => json_encode(['booking_id' => $booking->id, 'status' => 'approved']),
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ])
                 ->push([
                     'choices' => [
                         [
                             'message' => [
                                 'role' => 'assistant',
-                                'content' => 'Booking approved successfully!'
-                            ]
-                        ]
-                    ]
+                                'content' => 'Booking approved successfully!',
+                            ],
+                        ],
+                    ],
                 ]),
-            'https://graph.facebook.com/v17.0/123456789/messages' => Http::response(['success' => true], 200)
+            'https://graph.facebook.com/v17.0/123456789/messages' => Http::response(['success' => true], 200),
         ]);
 
         $payload = [
@@ -248,15 +247,15 @@ class WhatsAppAgentControllerTest extends TestCase
                                     [
                                         'from' => '254755667788',
                                         'text' => [
-                                            'body' => 'Approve booking #' . $booking->id
-                                        ]
-                                    ]
-                                ]
-                            ]
-                        ]
-                    ]
-                ]
-            ]
+                                            'body' => 'Approve booking #'.$booking->id,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ];
 
         $response = $this->postJson('/whatsapp/webhook', $payload);

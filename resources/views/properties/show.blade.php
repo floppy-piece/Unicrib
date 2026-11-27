@@ -325,14 +325,35 @@
                     {{-- Map + route --}}
                     <div class="space-y-4">
                         <div>
-                            <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white mb-2">Location &amp; Route</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                                <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white">Location, Landmarks &amp; Guidance</h3>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <button type="button" id="useGpsLocationBtn" class="px-3 py-1.5 bg-[#2e2f2c] dark:bg-white text-white dark:text-[#2e2f2c] rounded-xl text-xs font-semibold shadow-sm hover:opacity-90 transition flex items-center gap-1.5">
+                                        <span>🧭</span> Use My GPS Location
+                                    </button>
+                                    <button type="button" id="toggleLandmarksBtn" class="px-3 py-1.5 bg-[#cad8e5] dark:bg-[#6a6c6a]/40 text-[#2e2f2c] dark:text-white rounded-xl text-xs font-semibold shadow-sm hover:bg-[#aabdd2] transition flex items-center gap-1.5">
+                                        <span>🗺️</span> Toggle Landmarks
+                                    </button>
+                                </div>
+                            </div>
+
+                            {{-- Google Maps style Category Filter Toolbar --}}
+                            <div class="flex items-center gap-1.5 overflow-x-auto py-1 px-1 text-xs mb-2 scrollbar-none" id="landmarkCategoryFilters">
+                                <button type="button" data-category="all" class="landmark-filter-btn px-3 py-1 rounded-full bg-[#2e2f2c] text-white dark:bg-white dark:text-[#2e2f2c] font-semibold transition shrink-0 shadow-sm">All Places</button>
+                                <button type="button" data-category="Education" class="landmark-filter-btn px-3 py-1 rounded-full bg-white dark:bg-[#6a6c6a]/40 text-[#2e2f2c] dark:text-white border border-[#cad8e5] dark:border-[#6a6c6a] font-medium hover:bg-[#dae4ee] transition shrink-0">🎓 Education</button>
+                                <button type="button" data-category="Hospital/Clinic" class="landmark-filter-btn px-3 py-1 rounded-full bg-white dark:bg-[#6a6c6a]/40 text-[#2e2f2c] dark:text-white border border-[#cad8e5] dark:border-[#6a6c6a] font-medium hover:bg-[#dae4ee] transition shrink-0">🏥 Health</button>
+                                <button type="button" data-category="Worship" class="landmark-filter-btn px-3 py-1 rounded-full bg-white dark:bg-[#6a6c6a]/40 text-[#2e2f2c] dark:text-white border border-[#cad8e5] dark:border-[#6a6c6a] font-medium hover:bg-[#dae4ee] transition shrink-0">⛪ Worship</button>
+                                <button type="button" data-category="Commerce" class="landmark-filter-btn px-3 py-1 rounded-full bg-white dark:bg-[#6a6c6a]/40 text-[#2e2f2c] dark:text-white border border-[#cad8e5] dark:border-[#6a6c6a] font-medium hover:bg-[#dae4ee] transition shrink-0">🛒 Markets &amp; Transport</button>
+                                <button type="button" data-category="Public" class="landmark-filter-btn px-3 py-1 rounded-full bg-white dark:bg-[#6a6c6a]/40 text-[#2e2f2c] dark:text-white border border-[#cad8e5] dark:border-[#6a6c6a] font-medium hover:bg-[#dae4ee] transition shrink-0">🌳 Parks &amp; Gov</button>
+                            </div>
+
                             <div id="propertyMap" 
                                  data-lat="{{ $property->map_lat ?? $property->latitude }}" 
                                  data-lng="{{ $property->map_lng ?? $property->longitude }}" 
                                  class="h-80 w-full rounded-xl border border-[#cad8e5] dark:border-[#6a6c6a] bg-[#dae4ee] dark:bg-[#2e2f2c]">
                             </div>
-                            <p class="text-[11px] text-[#6a6c6a] dark:text-[#aabdd2] mt-1.5">
-                                🎓 University marker is fixed. 📍 shows this property location.
+                            <p class="text-[11px] text-[#6a6c6a] dark:text-[#aabdd2] mt-1.5" id="mapStatusNote">
+                                Kirinyaga University is the default anchor (-0.5654°, 37.32007°). Filter categories above or use GPS guidance.
                             </p>
                         </div>
 
@@ -343,11 +364,11 @@
 
                         <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 text-xs text-emerald-900 dark:text-emerald-300 space-y-1">
                             <div>
-                                <strong class="font-semibold">Route from University:</strong>
-                                <span id="pathDisplay" class="block text-emerald-700 dark:text-emerald-400">No route calculated yet.</span>
+                                <strong class="font-semibold" id="routeSourceLabel">Route from University:</strong>
+                                <span id="pathDisplay" class="block text-emerald-700 dark:text-emerald-400">Calculating optimal route...</span>
                             </div>
                             <div>
-                                <strong class="font-semibold">Distance:</strong>
+                                <strong class="font-semibold">Distance &amp; ETA:</strong>
                                 <span id="distanceDisplay" class="font-bold text-emerald-800 dark:text-emerald-200">–</span>
                             </div>
                         </div>

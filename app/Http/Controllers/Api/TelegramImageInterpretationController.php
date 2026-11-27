@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Property;
-use Illuminate\Http\Request;
+use App\Models\User;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -16,7 +15,7 @@ class TelegramImageInterpretationController extends Controller
      */
     public function interpretHouseImage(User $user, $fileId = null, $userPrompt = '')
     {
-        if (!$user->is_verified) {
+        if (! $user->is_verified) {
             return "🔒 Payment Verification Required!\nTo use the Unicrib AI House Image Finder and get extra property details, please complete your account payment verification on the Unicrib web app first.";
         }
 
@@ -33,7 +32,7 @@ class TelegramImageInterpretationController extends Controller
                         $resolvedImageUrl = "https://api.telegram.org/file/bot{$token}/{$filePath}";
                     }
                 } catch (\Exception $e) {
-                    Log::error('Failed to fetch Telegram file path: ' . $e->getMessage());
+                    Log::error('Failed to fetch Telegram file path: '.$e->getMessage());
                 }
             }
         }
@@ -48,37 +47,38 @@ class TelegramImageInterpretationController extends Controller
                 'messages' => [
                     [
                         'role' => 'system',
-                        'content' => 'You are Unicrib AI Vision Assistant in Kenya. Analyze the provided house/property image and extract insights: estimated monthly rent in KSh, estimated bedrooms, architectural type (hostel/apartment/bedsitter/single room), and condition. Keep it concise.'
+                        'content' => 'You are Unicrib AI Vision Assistant in Kenya. Analyze the provided house/property image and extract insights: estimated monthly rent in KSh, estimated bedrooms, architectural type (hostel/apartment/bedsitter/single room), and condition. Keep it concise.',
                     ],
                     [
                         'role' => 'user',
                         'content' => [
                             [
                                 'type' => 'text',
-                                'text' => $userPrompt ?: 'Please analyze this house photo and provide insights.'
+                                'text' => $userPrompt ?: 'Please analyze this house photo and provide insights.',
                             ],
                             [
                                 'type' => 'image_url',
                                 'image_url' => [
-                                    'url' => $resolvedImageUrl
-                                ]
-                            ]
-                        ]
-                    ]
+                                    'url' => $resolvedImageUrl,
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
-                'max_tokens' => 400
+                'max_tokens' => 400,
             ]);
 
             if ($response->failed()) {
                 Log::error('Telegram Image Interpretation API Error:', [
                     'status' => $response->status(),
-                    'body' => $response->body()
+                    'body' => $response->body(),
                 ]);
-                return "I received your house image, but encountered an error analyzing it right now. Please try again!";
+
+                return 'I received your house image, but encountered an error analyzing it right now. Please try again!';
             }
 
             $data = $response->json();
-            $aiAnalysis = $data['choices'][0]['message']['content'] ?? "Analysis complete! This looks like a suitable student property.";
+            $aiAnalysis = $data['choices'][0]['message']['content'] ?? 'Analysis complete! This looks like a suitable student property.';
 
             // 🔍 DATABASE MATCHING: Find similar available properties in the database
             $matchingProperties = Property::whereRaw('is_available = true')
@@ -87,20 +87,21 @@ class TelegramImageInterpretationController extends Controller
                 ->take(2)
                 ->get();
 
-            $propertyResults = "";
+            $propertyResults = '';
             if ($matchingProperties->isNotEmpty()) {
                 $propertyResults = "\n\n📋 **Matching UniCrib Listings Found:**\n";
                 foreach ($matchingProperties as $property) {
                     $propertyUrl = route('properties.show', $property->id);
-                    $propertyResults .= "• *{$property->title}* - KSh " . number_format($property->price) . "/mo\n  👉 [View & Book]({$propertyUrl})\n";
+                    $propertyResults .= "• *{$property->title}* - KSh ".number_format($property->price)."/mo\n  👉 [View & Book]({$propertyUrl})\n";
                 }
             }
 
             return "📸 **Photo Analysis:**\n{$aiAnalysis}\n{$propertyResults}";
 
         } catch (\Exception $e) {
-            Log::error('Telegram Image Interpretation Exception: ' . $e->getMessage());
-            return "Sorry, I couldn't process the image at the moment. Please try again! ". $e->getMessage();
+            Log::error('Telegram Image Interpretation Exception: '.$e->getMessage());
+
+            return "Sorry, I couldn't process the image at the moment. Please try again! ".$e->getMessage();
         }
     }
 }

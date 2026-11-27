@@ -23,7 +23,7 @@ return [
     ],
     'geoapify' => [
         'key' => env('GEOAPIFY_API_KEY'),
-    ],    
+    ],
 
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
@@ -38,12 +38,12 @@ return [
         ],
     ],
     'mpesa' => [
-        'env'           => env('MPESA_ENV', 'sandbox'),
-        'consumer_key'  => env('MPESA_CONSUMER_KEY'),
-        'consumer_secret'=> env('MPESA_CONSUMER_SECRET'),
-        'shortcode'     => env('MPESA_SHORTCODE'),
-        'passkey'       => env('MPESA_PASSKEY'),
-        'callback_url'  => env('MPESA_CALLBACK_URL'),
+        'env' => env('MPESA_ENV', 'sandbox'),
+        'consumer_key' => env('MPESA_CONSUMER_KEY'),
+        'consumer_secret' => env('MPESA_CONSUMER_SECRET'),
+        'shortcode' => env('MPESA_SHORTCODE'),
+        'passkey' => env('MPESA_PASSKEY'),
+        'callback_url' => env('MPESA_CALLBACK_URL'),
     ],
 
     'telegram' => [
@@ -57,6 +57,5 @@ return [
         'webhook_verify_token' => env('WHATSAPP_WEBHOOK_VERIFY_TOKEN'),
         'version' => env('WHATSAPP_API_VERSION', 'v18.0'),
     ],
-
 
 ];

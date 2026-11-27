@@ -11,6 +11,7 @@ class PropertyController extends Controller
     public function index()
     {
         $properties = Property::with('landlord')->latest()->paginate(20);
+
         return view('admin.properties.index', compact('properties'));
     }
 

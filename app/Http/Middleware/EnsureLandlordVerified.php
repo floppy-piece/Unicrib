@@ -1,36 +1,36 @@
 <?php
-//this handles property but i named landlord and am too lazy to change it enjoy
+
+// this handles property but i named landlord and am too lazy to change it enjoy
+
 namespace App\Http\Middleware;
 
+use App\Models\Property;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Models\Property;
 
 class EnsureLandlordVerified
 {
-
-     /**
+    /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
-   /* public function handle(Request $request, Closure $next): Response
-    {
-        $user = $request->user();
+    /* public function handle(Request $request, Closure $next): Response
+     {
+         $user = $request->user();
 
-        if (!$user || $user->category !== 'landlord') {
-            abort(403);
-        }
+         if (!$user || $user->category !== 'landlord') {
+             abort(403);
+         }
 
-        if (!$user->hasValidLandlordAccess()) {
-            return redirect()->route('payments.landlord.form')
-                ->with('error', 'Verify your account with a KES 500 semester fee before adding properties.');
-        }
-        return $next($request);
-    }*/
-   
-    
+         if (!$user->hasValidLandlordAccess()) {
+             return redirect()->route('payments.landlord.form')
+                 ->with('error', 'Verify your account with a KES 500 semester fee before adding properties.');
+         }
+         return $next($request);
+     }*/
+
     /*public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
@@ -72,7 +72,7 @@ class EnsureLandlordVerified
             $property = $routeProperty;
         } else {
             $propertyId = is_numeric($routeProperty) ? (int) $routeProperty : null;
-            $property   = $propertyId ? Property::find($propertyId) : null;
+            $property = $propertyId ? Property::find($propertyId) : null;
         }
 
         // Ensure a valid property exists
@@ -81,7 +81,7 @@ class EnsureLandlordVerified
         }
 
         // Property must be verified and not expired
-        if (!$property->is_verified && $property->is_available==0) {
+        if (! $property->is_verified && $property->is_available == 0) {
             return redirect()
                 ->route('payments.landlord.form')
                 ->with('error', 'This property is not verified or its verification has expired.');
@@ -92,6 +92,4 @@ class EnsureLandlordVerified
 
         return $next($request);
     }
-    
 }
-

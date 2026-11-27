@@ -4,15 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Property;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 use App\Notifications\BookingApproved;
 use App\Notifications\BookingRejected;
-use Unicodeveloper\Paystack\Facades\Paystack;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
-use App\Models\User;
-use App\Notifications\NewBookingDepositReceived;
+use Illuminate\Support\Facades\Http;
+use Unicodeveloper\Paystack\Facades\Paystack;
 
 class BookingController extends Controller
 {
@@ -33,6 +32,7 @@ class BookingController extends Controller
 
         return view('landlord.bookings.show', compact('booking'));
     }
+
     // Student creates booking
     // Student creates booking
     public function store(Request $request, Property $property)
@@ -42,7 +42,7 @@ class BookingController extends Controller
             abort(403);
         }
 
-        // ✅ SECURITY FIX: Ensure we only block if there's a genuinely active or pending payment booking. 
+        // ✅ SECURITY FIX: Ensure we only block if there's a genuinely active or pending payment booking.
         // Automatically cleanup stale 'pending' unpaid bookings older than 2 hours so students aren't locked out.
         Booking::where('student_id', $user->id)
             ->where('status', 'pending')
@@ -56,29 +56,29 @@ class BookingController extends Controller
 
         if ($existing) {
             return back()->with('booking_status', [
-                'type'    => 'error',
+                'type' => 'error',
                 'message' => 'You already have an active booking. To book another property, request cancellation from your existing landlord.',
             ]);
         }
 
         if ($property->isFull()) {
             return back()->with('booking_status', [
-                'type'    => 'error',
+                'type' => 'error',
                 'message' => 'This property is full.',
             ]);
         }
 
-        // 🔒 PENETRATION TEST FIX: Do not create a confirmed/pending database record here 
+        // 🔒 PENETRATION TEST FIX: Do not create a confirmed/pending database record here
         // if this endpoint expects a paid deposit first. Force them through payAndBook.
         return redirect()->route('properties.show', $property->id)
             ->with('booking_status', [
-                'type'    => 'error',
+                'type' => 'error',
                 'message' => 'Direct booking is disabled. Please complete your deposit payment to book.',
             ]);
     }
 
     // Landlord approves
-  
+
     public function approve(Booking $booking)
     {
         abort_unless($booking->landlord_id === auth()->id(), 403);
@@ -98,12 +98,12 @@ class BookingController extends Controller
         $booking->update(['status' => 'approved']);
 
         // increment booked_count
-        //$property->increment('booked_count');
+        // $property->increment('booked_count');
 
         // if now full, mark as not available
-        //if ($property->isFull()) {
-            //$property->update(['is_available' => false]);
-        //}
+        // if ($property->isFull()) {
+        // $property->update(['is_available' => false]);
+        // }
 
         // notify student (your BookingApproved notification)
         $booking->student->notify(new BookingApproved($booking));
@@ -111,26 +111,25 @@ class BookingController extends Controller
         return back()->with('success', 'Booking approved and student notified.');
     }
 
+    /*public function cancel(Booking $booking)
+    {
+        $user = auth()->user();
 
-/*public function cancel(Booking $booking)
-{
-    $user = auth()->user();
+        // Ensure the booking belongs to this student
+        if ($booking->student_id !== $user->id) {
+            abort(403);
+        }
+        if($booking->created_at->lte(now()->subhours(2))){
+        // Change status to rejected
+            $booking->status = 'rejected';
+            $booking->save(); // updates bookings table [web:104][web:100]
+        }
 
-    // Ensure the booking belongs to this student
-    if ($booking->student_id !== $user->id) {
-        abort(403);
-    }
-    if($booking->created_at->lte(now()->subhours(2))){
-    // Change status to rejected
-        $booking->status = 'rejected';
-        $booking->save(); // updates bookings table [web:104][web:100]
-    }
-
-    return back()->with('booking_status', [
-        'type' => 'success',
-        'message' => 'Your booking has been cancelled.',
-    ]);
-}*/
+        return back()->with('booking_status', [
+            'type' => 'success',
+            'message' => 'Your booking has been cancelled.',
+        ]);
+    }*/
     public function cancelStudent(Booking $booking)
     {
         $user = Auth::user();
@@ -148,22 +147,20 @@ class BookingController extends Controller
         return back()->with('status', 'Tenant booking has been cancelled.');
     }
 
-
-
     public function payAndBook(Request $request, Property $property)
     {
         $user = Auth::user();
         if (! $user || $user->category !== 'student') {
             abort(403);
         }
-        
+
         $validated = $request->validate([
             'email' => ['required', 'email'],
             'terms_agreement' => ['required', 'accepted'],
         ]);
 
         $fullPrice = $property->price;
-        $depositAmount = intval(5/100 * $fullPrice);
+        $depositAmount = intval(5 / 100 * $fullPrice);
 
         // Check availability
         $existing = Booking::where('student_id', $user->id)
@@ -172,28 +169,28 @@ class BookingController extends Controller
 
         if ($existing) {
             return back()->with('booking_status', [
-                'type'    => 'error',
+                'type' => 'error',
                 'message' => 'You already have an active booking. To book another property, request cancellation from your existing landlord.',
             ]);
         }
 
         if ($property->isFull()) {
             return back()->with('booking_status', [
-                'type'    => 'error',
+                'type' => 'error',
                 'message' => 'This property is full.',
             ]);
         }
 
         $landlord = $property->landlord;
-        if (!$landlord->paystack_subaccount_code) {
+        if (! $landlord->paystack_subaccount_code) {
             return back()->with('booking_status', [
-                'type'    => 'error',
+                'type' => 'error',
                 'message' => 'This landlord is not configured for payments.',
             ]);
         }
 
         $reference = Paystack::genTranxRef();
-        
+
         $paymentData = [
             'email' => $validated['email'],
             'amount' => $depositAmount * 100, // in kobo/cents
@@ -216,97 +213,100 @@ class BookingController extends Controller
 
     public function paystackVerify(Request $request)
     {
-       // try {
-            $paymentDetails = Paystack::getPaymentData();
-            
-            \Log::info('Render Paystack Verify Response:', (array) $paymentDetails);
+        // try {
+        $paymentDetails = Paystack::getPaymentData();
 
-            if (!($paymentDetails['status'] ?? false)) {
-                \Log::error('Paystack verification returned false status on Render.');
-                return redirect()->route('welcome')->with('error', 'Payment verification failed with Paystack.');
-            }
+        \Log::info('Render Paystack Verify Response:', (array) $paymentDetails);
 
-            $transactionData = $paymentDetails['data'] ?? [];
-            if (($transactionData['status'] ?? '') !== 'success') {
-                \Log::error('Transaction status is not success on Render: ' . json_encode($transactionData));
-                return redirect()->route('welcome')->with('error', 'Payment was not successful.');
-            }
+        if (! ($paymentDetails['status'] ?? false)) {
+            \Log::error('Paystack verification returned false status on Render.');
 
-            // Extract metadata securely returned by Paystack
-            $metadata = $transactionData['metadata'] ?? [];
-            $propertyId = $metadata['property_id'] ?? null;
-            // Fall back safely to Auth::id() if metadata student_id isn't present
-            $studentId = $metadata['student_id'] ?? Auth::id(); 
-            $depositAmount = $metadata['deposit_amount'] ?? null;
-            $subaccountCode = $metadata['subaccount_code'] ?? null;
+            return redirect()->route('welcome')->with('error', 'Payment verification failed with Paystack.');
+        }
 
-            if (!$propertyId || !$studentId) {
-                \Log::error('Missing metadata on Render:', $metadata);
-                return redirect()->route('welcome')->with('error', 'Invalid payment metadata received.');
-            }
+        $transactionData = $paymentDetails['data'] ?? [];
+        if (($transactionData['status'] ?? '') !== 'success') {
+            \Log::error('Transaction status is not success on Render: '.json_encode($transactionData));
 
-            $property = Property::findOrFail($propertyId);
+            return redirect()->route('welcome')->with('error', 'Payment was not successful.');
+        }
 
-            // Check if booking with this reference already exists (prevents duplicate creation on page refresh)
-            $existingBooking = Booking::where('payment_reference', $transactionData['reference'])->first();
-            if ($existingBooking) {
-                return redirect()->route('student.notifications', $existingBooking)
-                    ->with('booking_status', [
-                        'type' => 'success',
-                        'message' => 'Booking already verified and active!',
-                    ]);
-            }
+        // Extract metadata securely returned by Paystack
+        $metadata = $transactionData['metadata'] ?? [];
+        $propertyId = $metadata['property_id'] ?? null;
+        // Fall back safely to Auth::id() if metadata student_id isn't present
+        $studentId = $metadata['student_id'] ?? Auth::id();
+        $depositAmount = $metadata['deposit_amount'] ?? null;
+        $subaccountCode = $metadata['subaccount_code'] ?? null;
 
-            // CREATE BOOKING safely using metadata and explicit user validation
-            $booking = DB::transaction(function () use ($property, $studentId, $depositAmount, $transactionData, $subaccountCode) {
-                
-                // Ensure the student exists in the production database
-                $student = User::find($studentId);
-                if (!$student) {
-                    throw new \Exception("Student ID {$studentId} does not exist in production database.");
-                }
+        if (! $propertyId || ! $studentId) {
+            \Log::error('Missing metadata on Render:', $metadata);
 
-                $newBooking = Booking::create([
-                    'property_id' => $property->id,
-                    'student_id' => $student->id,
-                    'landlord_id' => $property->landlord_id,
-                    'amount' => $depositAmount,
-                    'payment_status' => Booking::PAYMENT_PAID,
-                    'status' => Booking::STATUS_PENDING,
-                    'payment_reference' => $transactionData['reference'],
-                    'paystack_subaccount_code' => $subaccountCode,
-                ]);
+            return redirect()->route('welcome')->with('error', 'Invalid payment metadata received.');
+        }
 
-                if (!$newBooking || !$newBooking->exists) {
-                    throw new \Exception('Database transaction completed, but booking record failed to save.');
-                }
+        $property = Property::findOrFail($propertyId);
 
-                return $newBooking;
-            });
-
-            // Clear out any leftover session data safely
-            session()->forget('pending_split_payment');
-
-            return redirect()->route('student.notifications', $booking)
+        // Check if booking with this reference already exists (prevents duplicate creation on page refresh)
+        $existingBooking = Booking::where('payment_reference', $transactionData['reference'])->first();
+        if ($existingBooking) {
+            return redirect()->route('student.notifications', $existingBooking)
                 ->with('booking_status', [
                     'type' => 'success',
-                    'message' => 'Booking created successfully, wait for verification email!',
+                    'message' => 'Booking already verified and active!',
                 ]);
+        }
 
-        //} catch (\Exception $e) {
-         /*   \Log::error('RENDER PAYSTACK VERIFY CRITICAL ERROR: ' . $e->getMessage(), [
-                'trace' => $e->getTraceAsString()
+        // CREATE BOOKING safely using metadata and explicit user validation
+        $booking = DB::transaction(function () use ($property, $studentId, $depositAmount, $transactionData, $subaccountCode) {
+
+            // Ensure the student exists in the production database
+            $student = User::find($studentId);
+            if (! $student) {
+                throw new \Exception("Student ID {$studentId} does not exist in production database.");
+            }
+
+            $newBooking = Booking::create([
+                'property_id' => $property->id,
+                'student_id' => $student->id,
+                'landlord_id' => $property->landlord_id,
+                'amount' => $depositAmount,
+                'payment_status' => Booking::PAYMENT_PAID,
+                'status' => Booking::STATUS_PENDING,
+                'payment_reference' => $transactionData['reference'],
+                'paystack_subaccount_code' => $subaccountCode,
             ]);
-            return redirect()->route('welcome')->with('error', 'An error occurred during booking verification: ' . $e->getMessage());
+
+            if (! $newBooking || ! $newBooking->exists) {
+                throw new \Exception('Database transaction completed, but booking record failed to save.');
+            }
+
+            return $newBooking;
+        });
+
+        // Clear out any leftover session data safely
+        session()->forget('pending_split_payment');
+
+        return redirect()->route('student.notifications', $booking)
+            ->with('booking_status', [
+                'type' => 'success',
+                'message' => 'Booking created successfully, wait for verification email!',
+            ]);
+
+        // } catch (\Exception $e) {
+        /*   \Log::error('RENDER PAYSTACK VERIFY CRITICAL ERROR: ' . $e->getMessage(), [
+               'trace' => $e->getTraceAsString()
+           ]);
+           return redirect()->route('welcome')->with('error', 'An error occurred during booking verification: ' . $e->getMessage());
         }*/
     }
-    
+
     private function isPropertyAvailable(Property $property, string $checkIn, string $checkOut)
     {
-        return !Booking::where('property_id', $property->id)
-            ->where(function($q) use ($checkIn, $checkOut) {
+        return ! Booking::where('property_id', $property->id)
+            ->where(function ($q) use ($checkIn, $checkOut) {
                 $q->where('check_in_date', '<=', $checkOut)
-                  ->where('check_out_date', '>=', $checkIn);
+                    ->where('check_out_date', '>=', $checkIn);
             })
             ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_APPROVED])
             ->exists();
@@ -316,15 +316,15 @@ class BookingController extends Controller
     {
         $this->authorize('view', $booking);
         $booking->load(['property', 'student', 'landlord']);
+
         return view('student.notifications', compact('booking'));
     }
 
-
     public function reject(Request $request, Booking $booking)
     {
-        //$this->authorize('reject', $booking);
+        // $this->authorize('reject', $booking);
         abort_unless($booking->landlord_id === auth()->id(), 403);
-        
+
         /*$request->validate([
             'reason' => ['required', 'string', 'max:500']
         ]);*/
@@ -336,12 +336,12 @@ class BookingController extends Controller
             }
 
             // 2. Delete booking record
-            $booking->update(['status'          => 'rejected',
-            'payment_status'  => 'refunded',]);
+            $booking->update(['status' => 'rejected',
+                'payment_status' => 'refunded', ]);
 
             // 3. Notify student
             $booking->student->notify(new BookingRejected($booking));
-            
+
         });
 
         return redirect()->route('messages')
@@ -351,39 +351,40 @@ class BookingController extends Controller
     /**
      * INSTANT Paystack Refund
      */
-    private function initiatePaystackRefund(Booking $booking,) //string $reason)
+    private function initiatePaystackRefund(Booking $booking) // string $reason)
     {
         $secretKey = getenv('PAYSTACK_SECRET_KEY');
-    
+
         // 🔥 CRITICAL CHECKS
         if (empty($secretKey)) {
             \Log::error('PAYSTACK_SECRET_KEY is EMPTY!');
+
             return false;
         }
-        
+
         if (strpos($secretKey, 'sk_test_') !== 0 && strpos($secretKey, 'sk_live_') !== 0) {
-            \Log::error('INVALID PAYSTACK KEY: ' . substr($secretKey, 0, 20));
+            \Log::error('INVALID PAYSTACK KEY: '.substr($secretKey, 0, 20));
+
             return false;
         }
         $refundData = [
             'transaction' => $booking->payment_reference,
             'amount' => intval($booking->amount * 100), // Full deposit back
-            'reason' => "i don't want you here",//$reason,
+            'reason' => "i don't want you here", // $reason,
             'email' => $booking->student->email,
         ];
 
-        //try {
-            
-        
-            $refund = \Illuminate\Support\Facades\Http::withHeaders([
-                'Authorization' => 'Bearer ' . $secretKey,
-                'Content-Type' => 'application/json',
-                'Accept' => 'application/json',
-            ])->post('https://api.paystack.co/refund', $refundData);
+        // try {
 
-            // 🔥 DEBUG EVERYTHING
+        $refund = Http::withHeaders([
+            'Authorization' => 'Bearer '.$secretKey,
+            'Content-Type' => 'application/json',
+            'Accept' => 'application/json',
+        ])->post('https://api.paystack.co/refund', $refundData);
+
+        // 🔥 DEBUG EVERYTHING
         \Log::info('Refund Request Debug', [
-            'secret_key_preview' => substr($secretKey, 0, 10) . '...',
+            'secret_key_preview' => substr($secretKey, 0, 10).'...',
             'status_code' => $refund->status(),
             'response' => $refund->json(),
             'payment_ref' => $booking->payment_reference,
@@ -392,7 +393,7 @@ class BookingController extends Controller
         if ($refund->successful()) {
             $response = $refund->json();
             $refundCode = $response['refundData']['refund_code'] ?? $response['refund_code'] ?? null;
-            
+
             /*$booking->update([
                 'refund_reference' => $refundCode,
                 'refund_status' => 'initiated',
@@ -403,29 +404,27 @@ class BookingController extends Controller
                 'refund_reference' => $refundCode,
                 'refund_status' => 'initiated',
                 'refund_amount' => $booking->deposit_amount,
-                'refund_reason' => "you have a big head",//$reason,
+                'refund_reason' => 'you have a big head', // $reason,
             ]);
-    
+
             \Log::info('DATABASE UPDATED', [
                 'booking_id' => $booking->id,
                 'refund_ref' => $response['refundData']['refund_code'] ?? 'no_code',
             ]);
+
             return true;
         }
 
         return false;
-    
 
-       /* } catch (\Exception $e) {
-            // Log error but don't fail rejection
-            \Log::error('Paystack Refund Failed: ' . $e->getMessage());
-            $booking->update([
-                'refund_status' => 'failed',
-                'refund_reason' => $reason . ' (Refund processing failed)',
-            ]);
-            return false;
-        }*/
+        /* } catch (\Exception $e) {
+             // Log error but don't fail rejection
+             \Log::error('Paystack Refund Failed: ' . $e->getMessage());
+             $booking->update([
+                 'refund_status' => 'failed',
+                 'refund_reason' => $reason . ' (Refund processing failed)',
+             ]);
+             return false;
+         }*/
     }
-
 }
-

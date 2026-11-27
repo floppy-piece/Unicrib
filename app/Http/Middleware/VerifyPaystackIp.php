@@ -8,17 +8,18 @@ use Symfony\Component\HttpFoundation\Response;
 
 class VerifyPaystackIp
 {
-
     // Paystack webhook IPs (update if docs change)
     protected array $allowedIps = [
         '52.31.139.75',
         '52.49.173.169',
         '52.214.14.220',
-    ]; // from Paystack webhook docs[web:86]
+    ];
+
+    // from Paystack webhook docs[web:86]
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -29,7 +30,7 @@ class VerifyPaystackIp
                 'message' => 'Forbidden',
             ], 403);
         }
+
         return $next($request);
     }
 }
-
