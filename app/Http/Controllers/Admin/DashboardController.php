@@ -56,6 +56,24 @@ class DashboardController extends Controller
             ->toArray();
         $recentStorageBookings = StorageBooking::with('user')->latest()->limit(5)->get();
 
+        $userDistribution = [
+            'Students' => $totalStudents,
+            'Landlords' => $totalLandlords,
+            'Drivers' => $totalDrivers,
+            'Admins' => User::where('category', 'admin')->count(),
+        ];
+
+        $monthlyPayments = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $month = now()->subMonths($i);
+            $monthKey = $month->format('M Y');
+            $rev = Payment::where('status', 'success')
+                ->whereYear('created_at', $month->year)
+                ->whereMonth('created_at', $month->month)
+                ->sum('amount') / 100;
+            $monthlyPayments[$monthKey] = $rev;
+        }
+
         return view('admin.dashboard', compact(
             'totalUsers',
             'totalLandlords',
@@ -83,6 +101,8 @@ class DashboardController extends Controller
             'totalStorageBookings',
             'storageStatusCounts',
             'recentStorageBookings',
+            'userDistribution',
+            'monthlyPayments',
         ));
     }
 }

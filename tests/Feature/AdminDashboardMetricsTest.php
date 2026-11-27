@@ -42,7 +42,7 @@ class AdminDashboardMetricsTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.dashboard'));
 
         $response->assertStatus(200);
-        $response->assertSee('Admin Command Center & Site Metrics');
+        $response->assertSee('Admin Command Center & Analytics');
         $response->assertSee('Total Revenue');
         $response->assertSee('500.00'); // KSh 500.00
         $response->assertSee('Total Users');

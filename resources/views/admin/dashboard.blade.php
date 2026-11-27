@@ -3,7 +3,10 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-                <h2 class="text-xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">Admin Command Center &amp; Site Metrics</h2>
+                <h2 class="text-xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">Admin Command Center &amp; Analytics</h2>
+                <p class="text-xs text-[#6a6c6a] dark:text-[#cad8e5]">
+                    Secure real-time analytics, user growth distribution, and payment revenue trends.
+                </p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
                 <a href="{{ route('admin.users.index') }}" class="inline-flex items-center justify-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#cad8e5] text-[#2e2f2c] hover:bg-[#aabdd2] transition shadow-sm">
@@ -20,7 +23,7 @@
     </x-slot>
 
     <div class="py-8 bg-[#dae4ee] dark:bg-[#2e2f2c] min-h-screen transition-colors duration-200" 
-         x-data="{ darkMode: localStorage.getItem('dark') === 'true', activeTab: 'overview' }" 
+         x-data="{ darkMode: localStorage.getItem('dark') === 'true' }" 
          :class="{ 'dark': darkMode }"
          x-init="$watch('darkMode', val => localStorage.setItem('dark', val))">
          
@@ -115,265 +118,66 @@
                 </a>
             </div>
 
-            {{-- Additional Site Metrics Summary Bar --}}
-            <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4 text-xs">
-                <div class="flex items-center gap-6">
-                    <div>
-                        <span class="text-[#6a6c6a] dark:text-[#cad8e5]">Storage Bookings:</span>
-                        <strong class="text-[#2e2f2c] dark:text-white ml-1">{{ $totalStorageBookings }}</strong>
-                    </div>
-                    <div>
-                        <span class="text-[#6a6c6a] dark:text-[#cad8e5]">Support Messages:</span>
-                        <strong class="text-[#2e2f2c] dark:text-white ml-1">{{ $totalContactMessages }}</strong>
-                    </div>
-                    <div>
-                        <span class="text-[#6a6c6a] dark:text-[#cad8e5]">Security Status:</span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 ml-1">Admin Protected (Strict)</span>
-                    </div>
-                </div>
-                <div class="text-[#6a6c6a] dark:text-[#cad8e5] text-[11px]">
-                    UniCrib Analytics Engine v2.6 • PostgreSQL DB
-                </div>
-            </div>
-
-            {{-- Management Grid: Two columns for monitoring & tables --}}
+            {{-- Bar Graphs Section: User Distribution & Payment Revenue Trends --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-                {{-- Recent Users --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-5 space-y-4">
+                {{-- User Distribution Bar Graph --}}
+                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-[#cad8e5] dark:border-[#6a6c6a] pb-3">
                         <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white flex items-center gap-2">
-                            <span>👥 Recent Users</span>
+                            <span>👥 User Distribution Analytics</span>
                         </h3>
-                        <a href="{{ route('admin.users.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:text-[#8da5c0] transition">View All →</a>
+                        <span class="text-xs font-semibold text-[#6a6c6a] dark:text-[#cad8e5]">Total: {{ $totalUsers }} Users</span>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="text-[#6a6c6a] dark:text-[#cad8e5] uppercase tracking-wider text-[10px] border-b border-[#cad8e5]/50 dark:border-[#6a6c6a]/50">
-                                    <th class="py-2 px-3 font-semibold">Name</th>
-                                    <th class="py-2 px-3 font-semibold">Category</th>
-                                    <th class="py-2 px-3 font-semibold">Status</th>
-                                    <th class="py-2 px-3 font-semibold text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#cad8e5]/40 dark:divide-[#6a6c6a]/40">
-                            @forelse($recentUsers as $user)
-                                <tr class="hover:bg-[#dae4ee]/30 dark:hover:bg-[#2e2f2c]/40 transition">
-                                    <td class="py-2.5 px-3 font-medium text-[#2e2f2c] dark:text-white">
-                                        {{ $user->name }}
-                                        <div class="text-[10px] text-[#6a6c6a] dark:text-[#cad8e5]">{{ $user->email }}</div>
-                                    </td>
-                                    <td class="py-2.5 px-3 text-[#6a6c6a] dark:text-[#cad8e5]">{{ ucfirst($user->category ?? 'n/a') }}</td>
-                                    <td class="py-2.5 px-3">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ ($user->status ?? 'active') === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' }}">
-                                            {{ ucfirst($user->status ?? 'active') }}
-                                        </span>
-                                    </td>
-                                    <td class="py-2.5 px-3 text-right">
-                                        <a href="{{ route('admin.users.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:underline">Manage</a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="4" class="py-4 text-center text-[#6a6c6a] text-xs">No users found.</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
+
+                    <div class="space-y-4 pt-3">
+                        @php
+                            $maxUserCount = max(array_values($userDistribution)) > 0 ? max(array_values($userDistribution)) : 1;
+                        @endphp
+                        @foreach($userDistribution as $role => $count)
+                            @php
+                                $percent = round(($count / $maxUserCount) * 100);
+                            @endphp
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-medium text-[#2e2f2c] dark:text-white">
+                                    <span>{{ $role }}</span>
+                                    <span class="font-bold">{{ number_format($count) }} users</span>
+                                </div>
+                                <div class="w-full bg-[#dae4ee] dark:bg-[#2e2f2c] h-3.5 rounded-full overflow-hidden p-0.5">
+                                    <div class="bg-[#2e2f2c] dark:bg-white h-full rounded-full transition-all duration-500" style="width: {{ max($percent, 5) }}%;"></div>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
 
-                {{-- Recent Properties --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-5 space-y-4">
+                {{-- Payment Revenue Trends Bar Graph --}}
+                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-[#cad8e5] dark:border-[#6a6c6a] pb-3">
                         <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white flex items-center gap-2">
-                            <span>🏠 Recent Properties</span>
+                            <span>💳 Payment Revenue Trends (Last 6 Months)</span>
                         </h3>
-                        <a href="{{ route('admin.properties.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:text-[#8da5c0] transition">View All →</a>
+                        <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Total: KSh {{ number_format($combinedRevenue, 2) }}</span>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="text-[#6a6c6a] dark:text-[#cad8e5] uppercase tracking-wider text-[10px] border-b border-[#cad8e5]/50 dark:border-[#6a6c6a]/50">
-                                    <th class="py-2 px-3 font-semibold">Title</th>
-                                    <th class="py-2 px-3 font-semibold">Landlord</th>
-                                    <th class="py-2 px-3 font-semibold">Verified</th>
-                                    <th class="py-2 px-3 font-semibold text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#cad8e5]/40 dark:divide-[#6a6c6a]/40">
-                            @forelse($recentProperties as $property)
-                                <tr class="hover:bg-[#dae4ee]/30 dark:hover:bg-[#2e2f2c]/40 transition">
-                                    <td class="py-2.5 px-3 font-medium text-[#2e2f2c] dark:text-white">{{ $property->title ?? $property->building_name }}</td>
-                                    <td class="py-2.5 px-3 text-[#6a6c6a] dark:text-[#cad8e5]">{{ optional($property->landlord)->name ?? 'N/A' }}</td>
-                                    <td class="py-2.5 px-3">
-                                        @if($property->is_verified)
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">Verified</span>
-                                        @else
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">Pending</span>
-                                        @endif
-                                    </td>
-                                    <td class="py-2.5 px-3 text-right">
-                                        <a href="{{ route('admin.properties.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:underline">Verify</a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="4" class="py-4 text-center text-[#6a6c6a] text-xs">No properties found.</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
 
-                {{-- Recent Bookings --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-[#cad8e5] dark:border-[#6a6c6a] pb-3">
-                        <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white flex items-center gap-2">
-                            <span>📋 Recent Bookings</span>
-                        </h3>
-                        <a href="{{ route('admin.bookings.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:text-[#8da5c0] transition">View All →</a>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="text-[#6a6c6a] dark:text-[#cad8e5] uppercase tracking-wider text-[10px] border-b border-[#cad8e5]/50 dark:border-[#6a6c6a]/50">
-                                    <th class="py-2 px-3 font-semibold">ID</th>
-                                    <th class="py-2 px-3 font-semibold">Student</th>
-                                    <th class="py-2 px-3 font-semibold">Status</th>
-                                    <th class="py-2 px-3 font-semibold text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#cad8e5]/40 dark:divide-[#6a6c6a]/40">
-                            @forelse($recentBookings as $booking)
-                                <tr class="hover:bg-[#dae4ee]/30 dark:hover:bg-[#2e2f2c]/40 transition">
-                                    <td class="py-2.5 px-3 font-medium text-[#2e2f2c] dark:text-white">#{{ $booking->id }}</td>
-                                    <td class="py-2.5 px-3 text-[#6a6c6a] dark:text-[#cad8e5]">{{ optional($booking->student)->name ?? 'N/A' }}</td>
-                                    <td class="py-2.5 px-3">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $booking->status === 'approved' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700' }}">
-                                            {{ ucfirst($booking->status) }}
-                                        </span>
-                                    </td>
-                                    <td class="py-2.5 px-3 text-right">
-                                        <a href="{{ route('admin.bookings.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:underline">Inspect</a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="4" class="py-4 text-center text-[#6a6c6a] text-xs">No bookings yet.</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                {{-- Recent Payments & Transactions --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-[#cad8e5] dark:border-[#6a6c6a] pb-3">
-                        <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white flex items-center gap-2">
-                            <span>💳 Recent Payments</span>
-                        </h3>
-                        <span class="text-xs font-semibold text-[#6a6c6a] dark:text-[#cad8e5]">Paystack / Mpesa</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="text-[#6a6c6a] dark:text-[#cad8e5] uppercase tracking-wider text-[10px] border-b border-[#cad8e5]/50 dark:border-[#6a6c6a]/50">
-                                    <th class="py-2 px-3 font-semibold">Reference</th>
-                                    <th class="py-2 px-3 font-semibold">User</th>
-                                    <th class="py-2 px-3 font-semibold">Amount</th>
-                                    <th class="py-2 px-3 font-semibold text-right">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#cad8e5]/40 dark:divide-[#6a6c6a]/40">
-                            @forelse($recentPayments as $payment)
-                                <tr class="hover:bg-[#dae4ee]/30 dark:hover:bg-[#2e2f2c]/40 transition">
-                                    <td class="py-2.5 px-3 font-medium text-[#2e2f2c] dark:text-white font-mono text-[11px]">{{ Str::limit($payment->reference, 16) }}</td>
-                                    <td class="py-2.5 px-3 text-[#6a6c6a] dark:text-[#cad8e5]">{{ optional($payment->user)->name ?? 'Guest' }}</td>
-                                    <td class="py-2.5 px-3 font-semibold text-[#2e2f2c] dark:text-white">KSh {{ number_format($payment->amount / 100, 2) }}</td>
-                                    <td class="py-2.5 px-3 text-right">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $payment->status === 'success' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
-                                            {{ ucfirst($payment->status) }}
-                                        </span>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="4" class="py-4 text-center text-[#6a6c6a] text-xs">No payment records yet.</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                {{-- Recent Storage & Transport --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-[#cad8e5] dark:border-[#6a6c6a] pb-3">
-                        <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white flex items-center gap-2">
-                            <span>📦 Storage &amp; Transport</span>
-                        </h3>
-                        <a href="{{ route('admin.storage.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:text-[#8da5c0] transition">Manage Store →</a>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="text-[#6a6c6a] dark:text-[#cad8e5] uppercase tracking-wider text-[10px] border-b border-[#cad8e5]/50 dark:border-[#6a6c6a]/50">
-                                    <th class="py-2 px-3 font-semibold">Type</th>
-                                    <th class="py-2 px-3 font-semibold">User</th>
-                                    <th class="py-2 px-3 font-semibold">Status</th>
-                                    <th class="py-2 px-3 font-semibold text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#cad8e5]/40 dark:divide-[#6a6c6a]/40">
-                            @forelse($recentStorageBookings as $storage)
-                                <tr class="hover:bg-[#dae4ee]/30 dark:hover:bg-[#2e2f2c]/40 transition">
-                                    <td class="py-2.5 px-3 font-medium text-[#2e2f2c] dark:text-white">Storage #{{ $storage->id }}</td>
-                                    <td class="py-2.5 px-3 text-[#6a6c6a] dark:text-[#cad8e5]">{{ optional($storage->user)->name ?? 'N/A' }}</td>
-                                    <td class="py-2.5 px-3">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">
-                                            {{ ucfirst($storage->status) }}
-                                        </span>
-                                    </td>
-                                    <td class="py-2.5 px-3 text-right">
-                                        <a href="{{ route('admin.storage.index') }}" class="text-xs font-semibold text-[#2e2f2c] dark:text-white hover:underline">Update</a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="4" class="py-4 text-center text-[#6a6c6a] text-xs">No storage logs yet.</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                {{-- Recent Contact & Support Messages --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl shadow-sm p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-[#cad8e5] dark:border-[#6a6c6a] pb-3">
-                        <h3 class="text-sm font-bold text-[#2e2f2c] dark:text-white flex items-center gap-2">
-                            <span>💬 Support Messages</span>
-                        </h3>
-                        <span class="text-xs font-semibold text-[#6a6c6a] dark:text-[#cad8e5]">{{ $totalContactMessages }} total</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="text-[#6a6c6a] dark:text-[#cad8e5] uppercase tracking-wider text-[10px] border-b border-[#cad8e5]/50 dark:border-[#6a6c6a]/50">
-                                    <th class="py-2 px-3 font-semibold">Sender</th>
-                                    <th class="py-2 px-3 font-semibold">Subject</th>
-                                    <th class="py-2 px-3 font-semibold text-right">Date</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#cad8e5]/40 dark:divide-[#6a6c6a]/40">
-                            @forelse($recentContactMessages as $msg)
-                                <tr class="hover:bg-[#dae4ee]/30 dark:hover:bg-[#2e2f2c]/40 transition">
-                                    <td class="py-2.5 px-3 font-medium text-[#2e2f2c] dark:text-white">
-                                        {{ $msg->name }}
-                                        <div class="text-[10px] text-[#6a6c6a] dark:text-[#cad8e5]">{{ $msg->email }}</div>
-                                    </td>
-                                    <td class="py-2.5 px-3 text-[#6a6c6a] dark:text-[#cad8e5]">{{ Str::limit($msg->subject ?? $msg->message, 30) }}</td>
-                                    <td class="py-2.5 px-3 text-right text-[#6a6c6a] dark:text-[#cad8e5] text-[11px]">{{ $msg->created_at->diffForHumans() }}</td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="3" class="py-4 text-center text-[#6a6c6a] text-xs">No contact messages.</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
+                    <div class="space-y-4 pt-3">
+                        @php
+                            $maxRevenue = max(array_values($monthlyPayments)) > 0 ? max(array_values($monthlyPayments)) : 1;
+                        @endphp
+                        @foreach($monthlyPayments as $month => $rev)
+                            @php
+                                $revPercent = round(($rev / $maxRevenue) * 100);
+                            @endphp
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-medium text-[#2e2f2c] dark:text-white">
+                                    <span>{{ $month }}</span>
+                                    <span class="font-bold">KSh {{ number_format($rev, 2) }}</span>
+                                </div>
+                                <div class="w-full bg-[#dae4ee] dark:bg-[#2e2f2c] h-3.5 rounded-full overflow-hidden p-0.5">
+                                    <div class="bg-emerald-600 dark:bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: {{ max($revPercent, 5) }}%;"></div>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
 
