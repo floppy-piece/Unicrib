@@ -23,11 +23,11 @@ class PropertyController extends Controller
         ]);
 
         if ($request->has('is_verified')) {
-            $property->is_verified = (bool) $request->is_verified;
+            $property->is_verified = $request->is_verified;
         }
 
         if ($request->has('is_available')) {
-            $property->is_available = (bool) $request->is_available;
+            $property->is_available = $request->is_available;
         }
 
         $property->save();
