@@ -13,11 +13,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div class="lg:col-span-7 space-y-6">
+                    <x-walking-animation-heading text="Find your perfect student home." />
                     
-
-                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-white">
-                        Find your perfect student home.
-                    </h1>
 
                     <p class="text-[#cad8e5] text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
                         Discover carefully curated student accommodations near your university.
