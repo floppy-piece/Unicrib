@@ -67,7 +67,7 @@
             requestAnimationFrame(step);
         }
     }"
-    {{ $attributes->merge(['class' => 'relative w-full h-40 sm:h-32 lg:h-24 px-8 py-6 flex items-center shadow-inner overflow-hidden']) }}
+    {{ $attributes->merge(['class' => 'relative w-full h-40 sm:h-32 lg:h-28 px-8 py-6 flex items-center shadow-inner overflow-hidden']) }}
 >
     {{-- Heading text revealing progressively strictly behind the walking person --}}
     <h1 class="walking-heading-title text-3xl sm:text-5xl font-serif font-extrabold tracking-tight text-white flex items-center flex-wrap gap-x-3 pr-28">

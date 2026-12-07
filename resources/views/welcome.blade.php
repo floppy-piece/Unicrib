@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- HERO --}}
-    <section class="text-[#2e2f2c] dark:text-white py-24 px-4 relative overflow-hidden preserve-3d" style="background-color: #2e2f2c; background-image: linear-gradient(rgba(46,47,44,0.92), rgba(46,47,44,0.96)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
+    <section class="text-[#2e2f2c] dark:text-white py-10 sm:py-20 px-4 relative overflow-hidden preserve-3d" style="background-color: #2e2f2c; background-image: linear-gradient(rgba(46,47,44,0.92), rgba(46,47,44,0.96)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
         <div class="absolute -top-40 -right-40 w-96 h-96 bg-[#8da5c0]/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
         <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-[#6a6c6a]/30 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
 
