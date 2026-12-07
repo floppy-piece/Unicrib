@@ -68,7 +68,7 @@
     {{-- CORE SERVICES GRID --}}
     <section class="py-20 bg-[#dae4ee] dark:bg-[#2e2f2c] border-b border-[#aabdd2] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-on-scroll">
                 <span class="text-xs font-bold tracking-widest text-[#2e2f2c] dark:text-[#aabdd2] uppercase bg-[#cad8e5] dark:bg-[#6a6c6a] px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#8da5c0]">Core services</span>
                 <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">Built for the full housing journey</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">
@@ -80,7 +80,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 
                 {{-- Service 1 --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
+                <div class="reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
                     <div class="space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#dae4ee] dark:bg-[#2e2f2c] border border-[#aabdd2] dark:border-[#6a6c6a] flex items-center justify-center text-[#2e2f2c] dark:text-[#aabdd2] shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -101,7 +101,7 @@
                 </div>
 
                 {{-- Service 2 --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
+                <div class="reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
                     <div class="space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#dae4ee] dark:bg-[#2e2f2c] border border-[#aabdd2] dark:border-[#6a6c6a] flex items-center justify-center text-[#2e2f2c] dark:text-[#aabdd2] shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,7 +122,7 @@
                 </div>
 
                 {{-- Service 3 --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
+                <div class="reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
                     <div class="space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#dae4ee] dark:bg-[#2e2f2c] border border-[#aabdd2] dark:border-[#6a6c6a] flex items-center justify-center text-[#2e2f2c] dark:text-[#aabdd2] shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -143,7 +143,7 @@
                 </div>
 
                 {{-- Service 4 --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
+                <div class="reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
                     <div class="space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#dae4ee] dark:bg-[#2e2f2c] border border-[#aabdd2] dark:border-[#6a6c6a] flex items-center justify-center text-[#2e2f2c] dark:text-[#aabdd2] shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -164,7 +164,7 @@
                 </div>
 
                 {{-- Service 5 --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
+                <div class="reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
                     <div class="space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#dae4ee] dark:bg-[#2e2f2c] border border-[#aabdd2] dark:border-[#6a6c6a] flex items-center justify-center text-[#2e2f2c] dark:text-[#aabdd2] shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,7 +185,7 @@
                 </div>
 
                 {{-- Service 6 --}}
-                <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
+                <div class="reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 flex flex-col justify-between transition-colors duration-200">
                     <div class="space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#dae4ee] dark:bg-[#2e2f2c] border border-[#aabdd2] dark:border-[#6a6c6a] flex items-center justify-center text-[#2e2f2c] dark:text-[#aabdd2] shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -212,7 +212,7 @@
     {{-- SCALE & IMPACT SPLIT SECTION --}}
     <section class="py-20 bg-white dark:bg-[#2e2f2c] border-b border-[#cad8e5] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal-on-scroll">
                 
                 <div class="lg:col-span-6 space-y-4">
                     <span class="text-xs font-bold tracking-widest text-[#2e2f2c] dark:text-[#aabdd2] uppercase bg-[#cad8e5] dark:bg-[#6a6c6a] px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#8da5c0]">Scale &amp; impact</span>

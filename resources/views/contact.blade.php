@@ -8,7 +8,7 @@
     <section class="py-20 bg-[#dae4ee] dark:bg-[#2e2f2c] flex-grow transition-colors duration-200" style="background-color: #2e2f2c; background-image: linear-gradient(rgba(46,47,44,0.92), rgba(46,47,44,0.96)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             
-            <div class="text-center max-w-2xl mx-auto space-y-3">
+            <div class="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
                  <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#cad8e5]">
                     Talk to the team behind UniCrib.
                 </h1>
@@ -20,7 +20,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 
                 {{-- FORM CONTAINER (Col 7) --}}
-                <div class="lg:col-span-7 bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 transition-colors duration-200">
+                <div class="reveal-on-scroll lg:col-span-7 bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 transition-colors duration-200">
                     @if(session('success'))
                         <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
                             {{ session('success') }}
@@ -136,7 +136,7 @@
                 </div>
 
                 {{-- SIDEBAR INFO CARDS (Col 5) --}}
-                <div class="lg:col-span-5 space-y-6">
+                <div class="reveal-on-scroll lg:col-span-5 space-y-6">
                     
                     <div class="bg-[#2e2f2c] text-white rounded-2xl p-6 sm:p-8 shadow-md border border-[#6a6c6a] space-y-4">
                         <span class="text-[10px] font-bold uppercase tracking-widest text-[#aabdd2] bg-[#6a6c6a]/80 px-2.5 py-1 rounded-md">Direct contact</span>

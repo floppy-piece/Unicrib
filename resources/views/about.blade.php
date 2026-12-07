@@ -57,7 +57,7 @@
     {{-- MISSION & VISION --}}
     <section class="py-20 bg-[#dae4ee] dark:bg-[#2e2f2c] border-b border-[#aabdd2] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-on-scroll">
                 <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">Why UniCrib exists</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">
                     Students shouldn’t gamble with safety, time, or money just to find a place to sleep.
@@ -65,7 +65,7 @@
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-8 shadow-sm space-y-4 text-[#6a6c6a] dark:text-[#cad8e5] text-base leading-relaxed transition-colors duration-200">
+            <div class="reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-8 shadow-sm space-y-4 text-[#6a6c6a] dark:text-[#cad8e5] text-base leading-relaxed transition-colors duration-200">
                 <p>
                     Across Kenyan campuses, student housing is still fragmented: screenshots, WhatsApp groups,
                     “ask a friend of a friend”, and last‑minute moves that depend on luck more than process.
@@ -85,7 +85,7 @@
     {{-- WHAT WE SOLVE --}}
     <section class="py-20 bg-white dark:bg-[#2e2f2c] border-b border-[#cad8e5] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-on-scroll">
                 <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">A better experience for every side</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">
                     UniCrib sits at the centre of students, landlords, and universities aligning everyone around
@@ -94,21 +94,21 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-[#dae4ee]/50 dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 shadow-sm space-y-3">
+                <div class="reveal-on-scroll bg-[#dae4ee]/50 dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 shadow-sm space-y-3">
                     <h3 class="text-lg font-bold text-[#2e2f2c] dark:text-white">For students</h3>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5]">
                         Verified properties, real photos, campus‑centric search, and optional move &amp; storage support
                         so you spend more time learning and less time negotiating.
                     </p>
                 </div>
-                <div class="bg-[#dae4ee]/50 dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 shadow-sm space-y-3">
+                <div class="reveal-on-scroll bg-[#dae4ee]/50 dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 shadow-sm space-y-3">
                     <h3 class="text-lg font-bold text-[#2e2f2c] dark:text-white">For landlords</h3>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5]">
                         A professional channel for serious student tenants, smart dashboards for listings and
                         availability, and a brand that signals trust and quality.
                     </p>
                 </div>
-                <div class="bg-[#dae4ee]/50 dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 shadow-sm space-y-3">
+                <div class="reveal-on-scroll bg-[#dae4ee]/50 dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-2xl p-6 shadow-sm space-y-3">
                     <h3 class="text-lg font-bold text-[#2e2f2c] dark:text-white">For universities</h3>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5]">
                         A trusted off‑campus partner that raises safety and satisfaction without requiring
@@ -122,7 +122,7 @@
     {{-- PRODUCT DNA --}}
     <section class="py-20 bg-[#dae4ee] dark:bg-[#2e2f2c] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal-on-scroll">
                 <div class="space-y-4">
                    <h2 class="text-3xl font-bold tracking-tight text-[#2e2f2c] dark:text-white">
                         Student‑first, landlord‑serious, investor‑grade.

@@ -72,25 +72,25 @@
     {{-- FEATURES --}}
     <section class="py-24 bg-[#dae4ee] dark:bg-[#2e2f2c] border-b border-[#aabdd2] dark:border-[#6a6c6a] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-on-scroll">
                  <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">A simpler way to secure student housing</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">UniCrib removes the noise from the search process. You get relevant options, clear information, and support from enquiry to move‑in.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">Curated selection</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Every listing is reviewed for quality, location, and suitability for student life.</p>
                 </div>
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">Time‑saving</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Filter by budget, distance, and preferences. Shortlist in minutes instead of weeks.</p>
                 </div>
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">Student community</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Discover shared housing, connect with roommates, and build your campus network.</p>
                 </div>
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">24/7 support</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Our team and WhatsApp AI agent are available around the clock to help with viewings and issues.</p>
                 </div>
@@ -101,14 +101,14 @@
     {{-- FEATURED PROPERTIES --}}
     <section class="py-24 bg-[#cad8e5]/40 dark:bg-[#2e2f2c] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-on-scroll">
                  <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">A closer look at our accommodations</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">A taste of the verified student homes available near major universities.</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse($properties as $property)
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 rounded-3xl border border-[#cad8e5] dark:border-[#8da5c0]/40 overflow-hidden shadow-lg flex flex-col">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 rounded-3xl border border-[#cad8e5] dark:border-[#8da5c0]/40 overflow-hidden shadow-lg flex flex-col">
                     <div class="relative bg-[#dae4ee] dark:bg-[#2e2f2c] p-6 text-center">
                         @if($property->images && count($property->images) > 0)
                             <img class="w-full h-40 object-cover rounded-xl shadow-inner mx-auto transform hover:scale-105 transition duration-500"
@@ -151,7 +151,7 @@
     {{-- STATS --}}
     <section class="py-20 bg-[#2e2f2c] text-white relative overflow-hidden border-t border-b border-[#6a6c6a]">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(141,165,192,0.15),transparent_50%)]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12 relative z-10 reveal-on-scroll">
             <div class="max-w-2xl mx-auto space-y-3">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Trusted by students and landlords</h2>
                 <p class="text-[#cad8e5] text-sm">UniCrib is growing with every intake. The numbers below represent real matches between students and verified homes.</p>
@@ -181,13 +181,13 @@
     {{-- TESTIMONIALS --}}
     <section class="py-24 bg-[#dae4ee] dark:bg-[#2e2f2c] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-on-scroll">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2e2f2c] dark:text-white">Students share their UniCrib experience</h2>
                 <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm sm:text-base">Real stories from students who secured housing quickly and confidently using UniCrib.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
                     <div class="flex items-center space-x-4">
                         <div class="w-12 h-12 rounded-2xl bg-[#2e2f2c] text-white dark:bg-[#cad8e5] dark:text-[#2e2f2c] flex items-center justify-center font-black text-sm shadow-md">BO</div>
                         <div>
@@ -200,7 +200,7 @@
                     </p>
                 </div>
 
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
                     <div class="flex items-center space-x-4">
                         <div class="w-12 h-12 rounded-2xl bg-[#2e2f2c] text-white dark:bg-[#cad8e5] dark:text-[#2e2f2c] flex items-center justify-center font-black text-sm shadow-md">DO</div>
                         <div>
@@ -213,7 +213,7 @@
                     </p>
                 </div>
 
-                <div class="card-3d-hover bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
                     <div class="flex items-center space-x-4">
                         <div class="w-12 h-12 rounded-2xl bg-[#2e2f2c] text-white dark:bg-[#cad8e5] dark:text-[#2e2f2c] flex items-center justify-center font-black text-sm shadow-md">RM</div>
                         <div>
@@ -232,7 +232,7 @@
     {{-- FINAL CTA --}}
     <section class="py-24 bg-[#2e2f2c] text-white text-center relative overflow-hidden preserve-3d border-t border-[#6a6c6a]">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(141,165,192,0.2),transparent_60%)]"></div>
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10 reveal-on-scroll">
             <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Ready to secure your next home?</h2>
             <p class="text-[#cad8e5] text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
                 Create your UniCrib account, explore properties, and move into a place that fits your studies and your budget.
