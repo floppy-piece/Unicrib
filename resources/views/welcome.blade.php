@@ -5,15 +5,18 @@
 
 @section('content')
     {{-- HERO --}}
-    <section class="text-[#2e2f2c] dark:text-white py-10 sm:py-20 px-4 relative overflow-hidden preserve-3d" style="background-color: #2e2f2c; background-image: linear-gradient(rgba(46,47,44,0.92), rgba(46,47,44,0.96)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
-        <div class="absolute -top-40 -right-40 w-96 h-96 bg-[#8da5c0]/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
-        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-[#6a6c6a]/30 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
-
+    <section class="text-[#2e2f2c] dark:text-white py-10 sm:py-20 px-4 relative overflow-hidden preserve-3d" style=" background-image: linear-gradient(to right, rgba(2, 3, 0, 0.92), rgba(84, 86, 81, 0.6)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
+        <h1 class="text-6xl sm:text-5xl font-serif font-extrabold tracking-tight text-[#cad8e5] flex justify-center items-center flex-wrap gap-x-3">
+            <div class="h-15 w-15 rounded-full bg-[#dae4ee] dark:bg-[#2e2f2c] border border-[#aabdd2] dark:border-[#6a6c6a] flex items-center justify-center overflow-hidden shadow-sm">
+                <x-application-logo class="h-full w-full object-cover" />
+            </div> UniCrib
+        </h1>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div class="lg:col-span-7 space-y-6">
-                    <x-walking-animation-heading text="Find your perfect student home." />
+                
+                    <x-walking-animation-heading text="Find your next home." />
                     
 
                     <p class="text-[#cad8e5] text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
@@ -37,7 +40,7 @@
                             <div class="text-xs text-[#cad8e5] mt-0.5 font-medium">Average student rating</div>
                         </div>
                         <div>
-                            <div class="text-xl sm:text-2xl font-black text-[#aabdd2]">{{ $totalProperties }}+</div>
+                            <div class="text-xl sm:text-2xl font-black ">{{ $totalProperties }}+</div>
                             <div class="text-xs text-[#cad8e5] mt-0.5 font-medium">Verified properties</div>
                         </div>
                         <div>
@@ -48,7 +51,7 @@
                 </div>
 
                 <div class="lg:col-span-5 space-y-4 animate-float-3d">
-                    <div class="card-3d-hover bg-[#6a6c6a]/40 backdrop-blur-xl border border-[#8da5c0]/30 rounded-3xl p-7 text-white shadow-2xl">
+                    <!--<div class="card-3d-hover bg-[#6a6c6a]/40 backdrop-blur-xl border border-[#8da5c0]/30 rounded-3xl p-7 text-white shadow-2xl">
                         <h3 class="font-bold text-lg text-white mb-1">Campus proximity</h3>
                         <p class="text-xs text-[#aabdd2] uppercase tracking-wider font-bold mb-2">Walking distance</p>
                         <p class="text-sm text-[#cad8e5] leading-relaxed">
@@ -62,7 +65,7 @@
                         <p class="text-sm text-[#cad8e5] leading-relaxed">
                             Every property is reviewed and verified, so you can focus on your studies, not scams. Backed by guaranteed payment refunds.
                         </p>
-                    </div>
+                    </div>-->
                 </div>
 
             </div>
@@ -78,19 +81,19 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-none dark:border-none rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">Curated selection</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Every listing is reviewed for quality, location, and suitability for student life.</p>
                 </div>
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-none dark:border-none rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">Time‑saving</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Filter by budget, distance, and preferences. Shortlist in minutes instead of weeks.</p>
                 </div>
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-none dark:border-none rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">Student community</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Discover shared housing, connect with roommates, and build your campus network.</p>
                 </div>
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-4">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-none dark:border-none rounded-3xl p-7 shadow-lg space-y-4">
                     <div class="inline-block bg-[#dae4ee] dark:bg-[#2e2f2c] text-[#2e2f2c] dark:text-[#aabdd2] text-xs font-bold px-3 py-1 rounded-full border border-[#aabdd2] dark:border-[#6a6c6a]">24/7 support</div>
                     <p class="text-sm text-[#6a6c6a] dark:text-[#cad8e5] leading-relaxed">Our team and WhatsApp AI agent are available around the clock to help with viewings and issues.</p>
                 </div>
@@ -108,7 +111,7 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse($properties as $property)
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 rounded-3xl border border-[#cad8e5] dark:border-[#8da5c0]/40 overflow-hidden shadow-lg flex flex-col">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 rounded-3xl border border-none dark:border-none overflow-hidden shadow-lg flex flex-col">
                     <div class="relative bg-[#dae4ee] dark:bg-[#2e2f2c] p-6 text-center">
                         @if($property->images && count($property->images) > 0)
                             <img class="w-full h-40 object-cover rounded-xl shadow-inner mx-auto transform hover:scale-105 transition duration-500"
@@ -140,7 +143,7 @@
                     </div>
                 </div>
                 @empty
-                    <div class="col-span-3 text-center py-16 bg-white dark:bg-[#6a6c6a]/30 rounded-3xl border border-[#cad8e5] dark:border-[#8da5c0]/40 shadow-sm">
+                    <div class="col-span-3 text-center py-16 bg-white dark:bg-[#6a6c6a]/30 rounded-3xl border border-none dark:border-none shadow-sm">
                         <p class="text-[#6a6c6a] dark:text-[#cad8e5] text-sm font-medium">No verified properties are available right now. Check back soon or list your property!</p>
                     </div>
                 @endforelse
@@ -187,7 +190,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-none dark:border-none rounded-3xl p-7 shadow-lg space-y-5">
                     <div class="flex items-center space-x-4">
                         <div class="w-12 h-12 rounded-2xl bg-[#2e2f2c] text-white dark:bg-[#cad8e5] dark:text-[#2e2f2c] flex items-center justify-center font-black text-sm shadow-md">BO</div>
                         <div>
@@ -200,7 +203,7 @@
                     </p>
                 </div>
 
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-none dark:border-none rounded-3xl p-7 shadow-lg space-y-5">
                     <div class="flex items-center space-x-4">
                         <div class="w-12 h-12 rounded-2xl bg-[#2e2f2c] text-white dark:bg-[#cad8e5] dark:text-[#2e2f2c] flex items-center justify-center font-black text-sm shadow-md">DO</div>
                         <div>
@@ -213,7 +216,7 @@
                     </p>
                 </div>
 
-                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-[#cad8e5] dark:border-[#8da5c0]/40 rounded-3xl p-7 shadow-lg space-y-5">
+                <div class="card-3d-hover reveal-on-scroll bg-white dark:bg-[#6a6c6a]/30 border border-none dark:border-none rounded-3xl p-7 shadow-lg space-y-5">
                     <div class="flex items-center space-x-4">
                         <div class="w-12 h-12 rounded-2xl bg-[#2e2f2c] text-white dark:bg-[#cad8e5] dark:text-[#2e2f2c] flex items-center justify-center font-black text-sm shadow-md">RM</div>
                         <div>

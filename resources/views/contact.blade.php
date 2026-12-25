@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- MAIN CONTACT SECTION --}}
-    <section class="py-20 bg-[#dae4ee] dark:bg-[#2e2f2c] flex-grow transition-colors duration-200" style="background-color: #2e2f2c; background-image: linear-gradient(rgba(46,47,44,0.92), rgba(46,47,44,0.96)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
+    <section class="text-[#2e2f2c] dark:text-white py-10 sm:py-20 px-4 relative overflow-hidden preserve-3d" style=" background-image: linear-gradient(to right, rgba(2, 3, 0, 0.92), rgba(84, 86, 81, 0.6)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             
             <div class="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
